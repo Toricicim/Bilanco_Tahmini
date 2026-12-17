@@ -325,7 +325,11 @@ def missing_details(frame, report_audits, quarter_methods):
                 continue
             reason, detail = "unresolved", {}
             field = source.get("fields", {}).get(column)
-            if column == "F03_brut_kar_marji" and "mixed_activity_income_statement" in row.get("qa_flags", ""):
+            if column.startswith(("cash_inflation_effect", "net_monetary_gain_loss", "price_level_date")) and row.get("accounting_regime") == "nominal":
+                reason = "not_applicable_nominal"
+            elif methods.get(column, {}).get("method") == "incompatible_basis":
+                reason = "incompatible_basis"
+            elif column == "F03_brut_kar_marji" and "mixed_activity_income_statement" in row.get("qa_flags", ""):
                 reason = "income_statement_scope_mismatch"
             elif (
                 column == "F14_borc_ozkaynak_orani"

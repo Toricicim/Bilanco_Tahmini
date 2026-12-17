@@ -1,0 +1,34 @@
+{
+  "schema_version": 3,
+  "inflation_sha256": "400222545ea02368b687581faa31cbc6a9da51590f13e69086e54ac7abc1df91",
+  "basis_sha256": "77bd72b52292b2ad362725e377eceee6b042846adb2e2bea5a478b1475f56478",
+  "timestamp_timezone": "Europe/Istanbul for KAP timestamps; daily market series retain source date conventions",
+  "csv_files": [
+    {
+      "path": "data/pilot/bist_bilanco_tahmini_2010_2026.csv",
+      "sha256": "5aca979efea3ddb4b1f1ca4942b79f4b1d086492076f026fdc3fdaa5cdd491c1"
+    }
+  ],
+  "parser_sha256": "32bc7434529b194b996f9569cf8baab16c94f780ad5e5bb91baa3183234888ec",
+  "quality_code_sha256": "8ee4057c1a09948e61b3dbb618954fe9bfd10d33e9da60cbf79ed1805969b746",
+  "catalog_versions": {
+    "2026_2026-12-17.json": "f871d62d6202c179c6a312fcc3be287733a2c1db3e0d5250abb40f116bf1dede",
+    "2021_2021-12-31.json": "170c944db133410c02df25b03e06101f82963056ba1d3ac84ee05f6d34f00898",
+    "2025_2025-12-31.json": "9adb1047195fe036bf40d4780d49813697bf32344d3d9ba8494d4ee66ccf2270",
+    "2022_2022-12-31.json": "56e75f6b41cc62364605b28da6f2c726e212b915cecd68085df61932c67070d9",
+    "2023_2023-12-31.json": "977b1e97742bd6ba10cf87cb8597ae7aaa76bb1364b56bc39525103d5c0d88de",
+    "2024_2024-12-31.json": "f77f109f2ad58800fde1110571cc3c111dd337f9cefcaa0f929225189026bb42"
+  },
+  "catalog_sha256": "d6245d36ec56fe5a582a4fdcae0bc53130094d016da4dd1f383fb84ba5703798",
+  "external_sha256": {
+    "monthly_macro_and_risk.csv": "622b135c6c22edce2da3b075b50c751ebc347acf2341d1fbb0d14bbdef29ec95",
+    "daily_fx_and_fsi.csv": "8ddd0094ffeb2a37e95c9e0a7d2a3955686af29bc3c75c006690152ad1afa2fe",
+    "cpi_levels.csv": "38f73a4322c50eddafd550efdfe6248f92931baf9ae7d6acf3e7a525103df1d3"
+  },
+  "diagnostics_sha256": {
+    "financial_sources.jsonl.gz": "96bb21ceb2a51b17a573e84283b18783598883fcc995246b8236a68b2903124a",
+    "missing_values.jsonl.gz": "088de2d1395028f6c66dc47dad5e660f7b26bc8550e565ed725f745e80c17b60",
+    "summary.json": "32725e3210dc22a012eca9e8d5951974bb7f17b6f0f4ea69e601ce9bf1f9e1c0",
+    "quarter_review.json": "ffd5a852c598e2c903834a0fc500c8583dda4440547ac450c24c558046d6a92d"
+  }
+}

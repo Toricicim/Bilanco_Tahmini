@@ -1,6 +1,6 @@
 # Güncellenebilir değişken listesi
 
-Sürüm: **0.2.0** · Son inceleme: **2026-11-08** · Durum: **taslak, eğitilmiş sonuç yok**.
+Sürüm: **0.3.0** · Son inceleme: **2026-12-17** · Durum: **taslak, eğitilmiş sonuç yok**.
 
 Finans dışı BIST şirketlerinin açıklanmamış hedef çeyreğine ait ana finansal kalemleri tahmin etmek için yaşayan aday girdi sözlüğü. Şirket özelinde kurulmaz; savunma yalnızca aynı olayın farklı sonuç doğurabileceği faaliyetlerden biridir. Hisse fiyatı yönü bu kayıt kapsamındaki hedef değildir.
 
@@ -8,7 +8,7 @@ Finans dışı BIST şirketlerinin açıklanmamış hedef çeyreğine ait ana fi
 
 **Yetkili kayıt:** [degiskenler.json](degiskenler.json). Bu Markdown aynı kayıttan üretilir. Kaynak dosyayı güncelledikten sonra depo kökünde `python3 scripts/render_feature_list.py` çalıştırın; eşleşmeyi denetlemek için `--check` ekleyin. [Üretici betik](../../scripts/render_feature_list.py).
 
-Listede **51 özellik ailesi** var: **26 P0**, **19 P1**, **6 P2**. Bunlar sütun sayısı değildir: bir aile birden fazla ham kalem, gecikme veya oran içerebilir. İlk deneyde hepsi açılmayacak.
+Listede **56 özellik ailesi** var: **31 P0**, **19 P1**, **6 P2**. Bunlar sütun sayısı değildir: bir aile birden fazla ham kalem, gecikme veya oran içerebilir. İlk deneyde hepsi açılmayacak.
 
 ## Kabul edilen kararlar
 
@@ -17,6 +17,7 @@ Listede **51 özellik ailesi** var: **26 P0**, **19 P1**, **6 P2**. Bunlar sütu
 - Şirketlere savaşta kazanır/kaybeder etiketi verilmeyecek; etki işareti ve gecikmesi veriden öğrenilecek.
 - Sektör kategorisi başlangıç bilgisi; faaliyet payı, coğrafya, finansman ve tedarik profilleri ayrıca değerlendirilecek.
 - Bütün adaylar aynı anda kullanılmayacak. P0 pilot, P1 veri uygunsa ek, P2 sonraki aşama.
+- Orijinal TL saklanır. Ortak model geçmiş reel ölçek, oran, büyüme ve rapor rejimini kullanır. Hedef ölçeği tahmin anında bilinen son pozitif aktiftir.
 
 ## Öncelik ve durumlar
 
@@ -64,6 +65,9 @@ Model için talep, maliyet, tedarik, finansman ve nakit dönüşümü ayrı kana
 | F18 · P1 · aday | Müşteri avansı ve sözleşme yükümlülüğü | Kısa ve uzun vadeli ertelenmiş gelir / alınan avans bakiyeleri ve aktif oranı. | T01, T08, T13, T15 | [S08](https://www.kap.org.tr/tr/api/about/content-file/402832a195b3017d0195bd17e2e07e9a), [S11](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/) |
 | F19 · P1 · aday | Net döviz pozisyonu | İşareti korunmuş pozisyon/aktif; mümkünse para birimi ayrımı. | T05, T07, T08, T12 | [S08](https://www.kap.org.tr/tr/api/about/content-file/402832a195b3017d0195bd17e2e07e9a), [S12](https://www.kgk.gov.tr/Portalv2Uploads/files/Duyurular/v2/TMS_TFRS_Setleri/2026/Kirmizi_Kitap/TFRS/TFRS%207.pdf) |
 | F20 · P2 · aday | Borç koşulları ve korunma | Önceki açıklanmış paylar ve koşullar. | T05, T07, T08, T12, T17 | [S12](https://www.kgk.gov.tr/Portalv2Uploads/files/Duyurular/v2/TMS_TFRS_Setleri/2026/Kirmizi_Kitap/TFRS/TFRS%207.pdf), [S17](https://kap.org.tr/tr/icerik/Diger/yardim) |
+| I01 · P0 · aday | Raporlama temeli | accounting_regime price_level_date presentation_currency functional_currency last_known_tms29 | T01, T07, T11, T14 | [S06](https://evds3.tcmb.gov.tr/), [S14](https://www.kgk.gov.tr/ContentAssignmentDetail/5079/Enflasyon-Muhasebesi-Uygulama-Rehberinin-Gu%CC%88ncellenmesi) |
+| I03 · P0 · aday | Reel geçmiş | log_real_assets log_real_revenue real_revenue_growth_qoq real_revenue_growth_yoy last_known_scale_age_days | T01, T07, T11, T14 | [S06](https://evds3.tcmb.gov.tr/), [S14](https://www.kgk.gov.tr/ContentAssignmentDetail/5079/Enflasyon-Muhasebesi-Uygulama-Rehberinin-Gu%CC%88ncellenmesi) |
+| I04 · P0 · aday | Parasal kazanç ve nakit etkisi | net_monetary_gain_loss_ytd net_monetary_gain_loss_ceyrek cash_inflation_effect_ytd cash_inflation_effect_ceyrek last_known_monetary_gain_assets | T01, T07, T11, T14 | [S06](https://evds3.tcmb.gov.tr/), [S14](https://www.kgk.gov.tr/ContentAssignmentDetail/5079/Enflasyon-Muhasebesi-Uygulama-Rehberinin-Gu%CC%88ncellenmesi) |
 
 Tanım ve veri sınırları:
 
@@ -87,6 +91,9 @@ Tanım ve veri sınırları:
 - **F18:** Müşteri ön finansmanı ve henüz ifa edilmemiş yükümlülükler. **Sınır:** Avans nakit yaratabilir; aynı anda gelir veya kâr sayılmaz.
 - **F19:** Döviz varlık/yükümlülük dengesi ve açıklanmış duyarlılık. **Sınır:** Türev/korunma kapsamı korunur; finansal araç duyarlılığı tüm operasyonel etki değildir.
 - **F20:** Borç faiz türü, para birimi, sözleşmesel vade ve korunma ayrıntıları. **Sınır:** Türev nominali ekonomik korunma oranı değildir; net değer/vade temelleri farklı olabilir.
+- **I01:** Geçmiş raporun rejimi, satın alma gücü, sunum ve geçerli para birimi. **Sınır:** Geçmiş rapor ve endeks sürümü doğrulanmadan gerçek zaman iddiası kurulmaz.
+- **I03:** Pozitif geçmiş aktif ve hasılat logu, karşılaştırılabilir reel hasılat değişimleri. **Sınır:** Geçmiş rapor ve endeks sürümü doğrulanmadan gerçek zaman iddiası kurulmaz.
+- **I04:** Net parasal pozisyon sonucu ve nakit üzerindeki enflasyon etkisi ayrı akışlardır. **Sınır:** Geçmiş rapor ve endeks sürümü doğrulanmadan gerçek zaman iddiası kurulmaz.
 
 ### Türkiye makrosu ve sektör koşulları
 
@@ -100,6 +107,7 @@ Tanım ve veri sınırları:
 | M06 · P0 · aday | Sanayi üretimi | Son yayımlanmış yıllık değişim ve gözlem yaşı. | T01, T02, T10, T15 | [S06](https://evds3.tcmb.gov.tr/), [S07](https://tuik.gov.tr/Kurumsal/Veri_Takvimi) |
 | M07 · P1 · aday | İlgili emtia fiyatı | Sektör için önceden seçilmiş az sayıda emtia değişimi. | T01, T02, T03, T10, T15 | [S06](https://evds3.tcmb.gov.tr/), [S15](https://aclanthology.org/2024.findings-emnlp.486/) |
 | M08 · P1 · aday | Sektör talep ve faaliyet göstergesi | Önceden belirlenen tek/az sayıda yayımlanmış gösterge. | T01, T04, T10, T15 | [S06](https://evds3.tcmb.gov.tr/), [S07](https://tuik.gov.tr/Kurumsal/Veri_Takvimi), [S15](https://aclanthology.org/2024.findings-emnlp.486/) |
+| I02 · P0 · aday | Aylık TÜFE düzeyi | index_level base_year published_at | T01, T07, T11, T14 | [S06](https://evds3.tcmb.gov.tr/), [S14](https://www.kgk.gov.tr/ContentAssignmentDetail/5079/Enflasyon-Muhasebesi-Uygulama-Rehberinin-Gu%CC%88ncellenmesi) |
 
 Tanım ve veri sınırları:
 
@@ -111,6 +119,7 @@ Tanım ve veri sınırları:
 - **M06:** Genel üretim/talep koşulları. **Sınır:** Açıklama gecikmesi ve mevsimsel revizyonlar var; hedef aya göre doldurulmaz.
 - **M07:** Enerji, metal veya başka temel girdinin/ürünün fiyatı. **Sınır:** Bir emtia bütün sektörleri aynı yönde etkilemez; uygun tarihsel kaynak eşlenecek.
 - **M08:** İlgili sektörün üretim, tüketim veya talep bilgisi. **Sınır:** Hangi seri olduğu pilotta eşlenir; her sektörde aynı gösterge kullanılmaz.
+- **I02:** Zincirlenmiş TÜFE, 2003=100. Yayın zamanı eksikse yalnız geriye dönük deney. **Sınır:** Geçmiş rapor ve endeks sürümü doğrulanmadan gerçek zaman iddiası kurulmaz.
 
 ### Hazır küresel risk ölçüleri
 
@@ -178,6 +187,7 @@ Tanım ve veri sınırları:
 | X06 · P1 · aday | Emtia × üretici/tüketici profili | Emtia değişimi × rol/pay; güvenilir maliyet payı varsa ayrıca. | T01, T02, T03, T04, T10 | [S13](https://www.federalreserve.gov/econres/notes/feds-notes/measuring-geopolitical-risk-exposure-across-industries-a-firm-centered-approach-20250829.html), [S17](https://kap.org.tr/tr/icerik/Diger/yardim) |
 | X07 · P1 · aday | Kur × ihracat / yurtdışı satış | İki farklı payla ayrı etkileşimler. | T01, T03, T07, T09 | [S09](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-8-operating-segments/), [S12](https://www.kgk.gov.tr/Portalv2Uploads/files/Duyurular/v2/TMS_TFRS_Setleri/2026/Kirmizi_Kitap/TFRS/TFRS%207.pdf) |
 | X08 · P2 · aday | Olay bağlamı × ilgili şirket profili | Önceden seçilmiş az sayıda olay/profil etkileşimi. | Bütün hedefler | [S13](https://www.federalreserve.gov/econres/notes/feds-notes/measuring-geopolitical-risk-exposure-across-industries-a-firm-centered-approach-20250829.html), [S17](https://kap.org.tr/tr/icerik/Diger/yardim) |
+| I05 · P0 · aday | Enflasyon maruziyeti | inventory_to_assets monetary_exposure_proxy inflation_x_inventory inflation_x_monetary_exposure | T01, T07, T11, T14 | [S06](https://evds3.tcmb.gov.tr/), [S14](https://www.kgk.gov.tr/ContentAssignmentDetail/5079/Enflasyon-Muhasebesi-Uygulama-Rehberinin-Gu%CC%88ncellenmesi) |
 
 Tanım ve veri sınırları:
 
@@ -189,6 +199,7 @@ Tanım ve veri sınırları:
 - **X06:** Fiyat hareketinin satış ve maliyet kanalını ayırmak. **Sınır:** Aynı emtia artışı iki rolde farklı ilişki kurabilir; işaret ve gecikme öğrenilir.
 - **X07:** Döviz satış kanalını finansal döviz bilançosundan ayırmak. **Sınır:** İhracat payı net kur kazancı değildir; ithal maliyet ve korunma başka kanallar.
 - **X08:** Özel olayın ürün, müşteri, pazar veya tedarik bağıyla eşleştirilmesi. **Sınır:** Tam çapraz çarpım veya olaydan sonra kazanan etiketi yok; kaynaklı bağ ve zaman gerekir.
+- **I05:** Geçmiş nakit ve ticari alacaklardan finansal ve ticari borçlar düşülür, aktife bölünür. Kısmi vekildir. **Sınır:** Geçmiş rapor ve endeks sürümü doğrulanmadan gerçek zaman iddiası kurulmaz.
 
 ## Hedef sözlüğü
 
@@ -227,6 +238,9 @@ Bunlar tahmin edilen gelecekteki kalemlerdir; yukarıdaki girdiler bunların ge�
 - Ağaç modelleri etkileşimleri kendileri öğrenebilir. Çarpım sütunlarının ek katkısı ayrıca ölçülür; uzman görüşüyle dayatılan etki varsa öğrenilmiş tahmin diye sunulmaz.
 - Yıllık değişim, gözlemin kendi mali çeyreğinin dört çeyrek öncesine göre hesaplanır: son bilinen r için değer(r) − değer(r−4). r=q−1 ise karşılık q−5 olur. Hedef q için q−4 mevsimsel referansı ayrı kavramdır.
 - depends_on aile düzeyindeki ilişkili girdileri listeler. dependency_policy=all seçilen temsilin bütün girdilerini, channel_specific ise kur/ürün/coğrafya kanalına uygun alt kümeyi gerektirir; ilgisiz para birimi veya tedarik alanı zorunlu değildir.
+- S son bilinen pozitif aktif. T01, T07 ve T14 için y/S, T11 için ln(y/S). Tek çeyrek doğrulanamazsa akış hedefi maskelenir.
+- Gelir ve nakit akışında açıklanan üç ay sıfır dahil önceliklidir. Fark için aynı rejim ve kapsam gerekir. TMS 29 içinde geçmiş YTD fiyat düzeyi taşınır. Geçişte güvenilir çeyrek yoksa yalnız yıllık toplam saklanır.
+- Hedef dönemin rapor rejimi, karşılaştırmalı düzeltmesi, hedef değeri ve kalite maskesi özellik değildir. Etiketler de eğitim kesiminde yayımlanmış olmalıdır.
 
 Her ham gözlemde tutulacak alanlar:
 
@@ -260,6 +274,10 @@ Her ham gözlemde tutulacak alanlar:
 | E3 | E2 + doğrulanmış şirket profillerinin ana etkileri | Profil tek başına ne katıyor? |
 | E4 | E3 + önceden seçilmiş 3–5 etkileşim | Aynı olayın şirketlere farklı yansımasını temsil etmek ne katıyor? |
 | E5 | E1 + eğitimden ölçeklenen birleşik stres özeti | Ayrı endeksli E2’ye alternatif tek skor nasıl? |
+| E6 | Ham TL gecikmeleri ile ölçekli hedef ve dikey oranlar | Son bilinen ve mevsimsel kıyasa göre hangi hedef ve ufukta kazanım var? |
+| E7 | Dikey oranlar + log reel aktif ve satış + reel satış değişimi + geçmiş rejim + enflasyon etkileşimleri | Büyüklük ve rejim bilgisi yalnız oranlara ne ekliyor? |
+| E8 | E7 girdileri, tam geçmiş, kayan pencere, azalan ağırlık ve rejim bazlı ayrı modeller | 2023 kırılması sonrasında eski örnekler hangi ufukta yararlı? |
+| E9 | Geçmiş aktife göre ölçekli hedefe karşı mevsimsel ölçekli fark, pozitif satışta reel büyüme | Gelecekteki TÜFE kullanılmadan TL hatası hangi dönüşümde azalıyor? |
 
 Karşılaştırmalar aynı şirket–hedef–tarih örnekleminde ve benzer ayar bütçesiyle yapılır. Önce takvim çeyrekleri bölünür; bütün şirket satırları o tarih bloklarına atanır. Ortak risk değerinin çok şirkete kopyalanması bağımsız makro örneklem sayısını artırmaz. Kalem bazında hata, mevsimsel kıyasa göre fark, kapsama ve çeyrek bloklu belirsizlik raporlanır. SHAP açıklamaya yardımcıdır; ek katkı veya nedensellik kanıtı değildir. Kriz ve başarılı örnekler test sonucuna bakılarak seçilmez.
 
@@ -316,5 +334,6 @@ Bu incelemeler model başarısı kanıtı veya beş bağımsız deney değildir;
 
 ## Değişiklik kaydı
 
+- **0.3.0 / 2026-12-17:** I01–I05 kısmen eşlendi. Dört hedefte TL dönüşümü, tek çeyrek maskesi ve E6–E9 deneyleri tanımlandı. Performans doğrulaması açık.
 - **0.2.0 / 2026-11-08:** T06 vergi/EBT ayrımı, T15 işletme nakit akışı üst-toplam önceliği ve OCI bölüm koruması düzeltildi; mevcut XLS dosyalarından F15, F16 ve F18 kalemleri çıkarıldı; GPRC_TUR, günlük GPRD (+7g gecikme) ve çeyrek içi dağılım özellikleri ile P0-C çok ufuklu nowcasting eğitim matrisi (X04 etkileşimleri dahil) eklendi.
 - **0.1.0 / 2026-11-06:** Kullanıcının istediği beş uzman incelemesiyle ilk genel aday listesi. GPR/GEPU/OFR seçili; tek şirket odağı yok; hiçbir aday için test başarısı iddia edilmiyor.

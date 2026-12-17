@@ -1,0 +1,260 @@
+{
+  "ASELS:2023Q4:1262825": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://wwwcdn.aselsan.com/api/file/ASELSAN_SPK_RAPORU_31.12.2023.pdf",
+    "available_at": "2024-03-26 18:30:10"
+  },
+  "ASELS:2024Q1:1291839": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://wwwcdn.aselsan.com/api/file/03_2024_Tr.pdf",
+    "available_at": "2024-05-28 18:28:00"
+  },
+  "ASELS:2024Q2:1332647": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://wwwcdn.aselsan.com/api/file/06_2024_TR.pdf",
+    "available_at": "2024-09-10 18:31:43"
+  },
+  "ASELS:2024Q3:1348854": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://cdn.aselsan.com/aselsanweb-prod/documents/investor-relations/reports/tr/report-09-2024-2024-tr.pdf",
+    "available_at": "2024-10-15 18:47:17"
+  },
+  "ASELS:2024Q4:1395801": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://wwwcdn.aselsan.com/api/file/12_2024_TR.pdf#page=17",
+    "available_at": "2025-02-25 18:49:33"
+  },
+  "ASELS:2025Q1:1431115": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://wwwcdn.aselsan.com/api/file/03_2025_TR.pdf",
+    "available_at": "2025-04-29 18:30:43"
+  },
+  "ASELS:2025Q2:1472637": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://wwwcdn.aselsan.com/api/file/06_2025_TR.pdf",
+    "available_at": "2025-08-05 19:33:50"
+  },
+  "ASELS:2025Q3:1511313": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://cdn.aselsan.com/aselsanweb-prod/documents/investor-relations/reports/tr/report-09-2025-2025-tr.pdf",
+    "available_at": "2025-11-04 18:37:58"
+  },
+  "ASELS:2025Q4:1561039": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://cdn.aselsan.com/aselsanweb-prod/documents/investor-relations/reports/finansal/tr/report-finansal-12-2025-2025-tr.pdf",
+    "available_at": "2026-02-24 18:27:36"
+  },
+  "ASELS:2026Q1:1598316": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://cdn.aselsan.com/aselsanweb-prod/documents/investor-relations/reports/finansal/tr/report-finansal-03-2026-2026-tr.pdf",
+    "available_at": "2026-04-28 18:31:38"
+  },
+  "ASELS:2026Q2:1643141": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://cdn.aselsan.com/aselsanweb-prod/documents/investor-relations/reports/finansal/tr/report-finansal-06-2026-2026-tr.pdf",
+    "available_at": "2026-08-04 18:39:41"
+  },
+  "ASELS:2026Q3:1688432": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://cdn.aselsan.com/aselsanweb-prod/documents/investor-relations/reports/finansal/tr/report-finansal-09-2026-2026-tr.pdf",
+    "available_at": "2026-10-27 18:34:03"
+  },
+  "BIMAS:2023Q4:1285893": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.bim.com.tr/DonemselFinansalSonuclar/2023/12%20Ayl%C4%B1k%20Sonu%C3%A7lar.pdf",
+    "available_at": "2024-05-13 22:45:18"
+  },
+  "BIMAS:2024Q1:1298736": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.bim.com.tr/DonemselFinansalSonuclar/2024/3%20Ayl%C4%B1k%20Sonu%C3%A7lar.pdf",
+    "available_at": "2024-06-12 20:13:25"
+  },
+  "BIMAS:2024Q2:1338185": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.bim.com.tr/DonemselFinansalSonuclar/2024/6%20Ayl%C4%B1k%20Sonu%C3%A7lar.pdf",
+    "available_at": "2024-09-26 20:14:09"
+  },
+  "BIMAS:2024Q3:1356968": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.bim.com.tr/DonemselFinansalSonuclar/2024/9%20Ayl%C4%B1k%20Sonu%C3%A7lar.pdf",
+    "available_at": "2024-11-11 22:21:32"
+  },
+  "BIMAS:2024Q4:1405385": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.bim.com.tr/DonemselFinansalSonuclar/2024/12%20Ayl%C4%B1k%20Sonu%C3%A7lar.pdf",
+    "available_at": "2025-03-12 00:15:21"
+  },
+  "BIMAS:2025Q1:1435886": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.bim.com.tr/DonemselFinansalSonuclar/2025/3%20Ayl%C4%B1k%20Sonu%C3%A7lar.pdf",
+    "available_at": "2025-05-08 20:01:12"
+  },
+  "BIMAS:2025Q2:1478794": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.bim.com.tr/DonemselFinansalSonuclar/2025/6%20Ayl%C4%B1k%20Sonu%C3%A7lar.pdf",
+    "available_at": "2025-08-14 20:21:13"
+  },
+  "BIMAS:2025Q3:1514897": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.bim.com.tr/DonemselFinansalSonuclar/2025/9%20Ayl%C4%B1k%20Sonu%C3%A7lar.pdf",
+    "available_at": "2025-11-10 20:11:03"
+  },
+  "BIMAS:2025Q4:1570150": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.bim.com.tr/DonemselFinansalSonuclar/2025/12%20Ayl%C4%B1k%20Sonu%C3%A7lar.pdf",
+    "available_at": "2026-03-11 01:05:45"
+  },
+  "BIMAS:2026Q1:1605794": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.bim.com.tr/DonemselFinansalSonuclar/2026/3%20Ayl%C4%B1k%20Sonu%C3%A7lar.pdf",
+    "available_at": "2026-05-11 22:34:33"
+  },
+  "BIMAS:2026Q2:1651656": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.bim.com.tr/DonemselFinansalSonuclar/2026/6%20Ayl%C4%B1k%20Sonu%C3%A7lar.pdf",
+    "available_at": "2026-08-17 22:35:30"
+  },
+  "BIMAS:2026Q3:1695704": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.bim.com.tr/DonemselFinansalSonuclar/2026/9%20Ayl%C4%B1k%20Sonu%C3%A7lar.pdf",
+    "available_at": "2026-11-09 19:01:10"
+  },
+  "FROTO:2024Q3:1353876": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.kap.org.tr/tr/api/file/download/4028328c919f164b0192fd49b87932b8",
+    "available_at": "2024-11-05 20:41:37"
+  },
+  "THYAO:2024Q4:1396940": {
+    "regime": "translated",
+    "functional_currency": "USD",
+    "source": "https://investor.turkishairlines.com/documents/finansal-raporlar/tlthyaoaralik_2024_final.pdf",
+    "available_at": "2025-02-28 08:00:12"
+  },
+  "THYAO:2025Q1:1430405": {
+    "regime": "translated",
+    "functional_currency": "USD",
+    "source": "https://investor.turkishairlines.com/documents/finansal-raporlar/tlthyaomart_2025.pdf",
+    "available_at": "2025-04-28 18:20:09"
+  },
+  "THYAO:2025Q3:1512543": {
+    "regime": "translated",
+    "functional_currency": "USD",
+    "source": "https://investor.turkishairlines.com/documents/tlthyaoeylul_2025.pdf",
+    "available_at": "2025-11-07 08:02:36"
+  },
+  "THYAO:2025Q4:1565996": {
+    "regime": "translated",
+    "functional_currency": "USD",
+    "source": "https://investor.turkishairlines.com/documents/raporlar/tlthyaoaralik_2025_Imzasiz.pdf",
+    "available_at": "2026-03-04 18:55:17"
+  },
+  "THYAO:2026Q2:1643238": {
+    "regime": "translated",
+    "functional_currency": "USD",
+    "source": "https://investor.turkishairlines.com/documents/cons_tl-thyao-haziran_2026_final-mzasiz.pdf",
+    "available_at": "2026-08-05 08:00:21"
+  },
+  "THYAO:2026Q3:1691983": {
+    "regime": "translated",
+    "functional_currency": "USD",
+    "source": "https://investor.turkishairlines.com/documents/cons_tlthyaoeylul_2026.pdf",
+    "available_at": "2026-11-04 08:00:18"
+  },
+  "TUPRS:2023Q4:1254613": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.tupras.com.tr/assets/uploads/finansal-rapor/tupras-konsolide-spk-31122023.pdf",
+    "available_at": "2024-03-04 19:33:32"
+  },
+  "TUPRS:2024Q1:1289777": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.tupras.com.tr/assets/uploads/finansal-rapor/tupras-konsolide-spk-31032024.pdf",
+    "available_at": "2024-05-22 18:29:38"
+  },
+  "TUPRS:2024Q2:1321133": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.tupras.com.tr/assets/uploads/finansal-rapor/tupras-konsolide-spk-20243006.pdf",
+    "available_at": "2024-08-05 18:20:05"
+  },
+  "TUPRS:2024Q3:1353828": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.tupras.com.tr/assets/uploads/finansal-rapor/tupras-konsolide-spk-30092024.pdf",
+    "available_at": "2024-11-05 18:21:33"
+  },
+  "TUPRS:2024Q4:1393446": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.tupras.com.tr/assets/uploads/finansal-rapor/tupras-konsolide-spk-31122024.pdf",
+    "available_at": "2025-02-17 18:26:35"
+  },
+  "TUPRS:2025Q1:1431089": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.tupras.com.tr/assets/uploads/finansal-rapor/tupras-konsolide-spk-31032025.pdf",
+    "available_at": "2025-04-29 18:21:36"
+  },
+  "TUPRS:2025Q2:1467923": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://2023tupraswebprod.tupras.com.tr/assets/uploads/finansal-rapor/tupras-konsolide-spk-30.06.2025.pdf",
+    "available_at": "2025-07-29 18:33:39"
+  },
+  "TUPRS:2025Q3:1510162": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.tupras.com.tr/assets/uploads/finansal-rapor/tupras-konsolide-spk-31102025.pdf",
+    "available_at": "2025-10-31 18:19:22"
+  },
+  "TUPRS:2025Q4:1554106": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.tupras.com.tr/assets/uploads/finansal-rapor/tupras-konsolide-spk-31122025.pdf",
+    "available_at": "2026-02-06 18:34:29"
+  },
+  "TUPRS:2026Q1:1602029": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.tupras.com.tr/assets/uploads/finansal-rapor/tupras-konsolide-spk-31032026.pdf",
+    "available_at": "2026-05-06 18:18:37"
+  },
+  "TUPRS:2026Q3:1694197": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://www.tupras.com.tr/assets/uploads/finansal-rapor/tupras-konsolide-spk-30092026.pdf",
+    "available_at": "2026-11-06 18:18:33"
+  },
+  "ZOREN:2024Q3:1356593": {
+    "regime": "tms29",
+    "functional_currency": "TRY",
+    "source": "https://yatirimciiliskileri.zorluenerji.com.tr/medium/Document/Document/b4391e59-8651-4dd5-9d3d-9b758cc7a929",
+    "available_at": "2024-11-11 18:27:48"
+  }
+}

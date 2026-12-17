@@ -9,7 +9,7 @@ veri sozlesmesine uygun olarak:
    parasal kalemleri tam TL (TRY) cinsine cevirir.
 3. Yillik kumulatif (YTD) gelir ve nakit akisi kalemlerinden tek ceyreklik (3 aylik)
    akislari (Q1 = YTD_Q1, Q2 = 3Aylik veya YTD_Q2 - YTD_Q1, Q3 = 3Aylik veya YTD_Q3 - YTD_Q2,
-   Q4 = YTD_Q4 - YTD_Q3) turetir.
+   Q4 dahil farklar yalniz uyumlu kapsamlarda, gerekirse endekslenerek turetilir.
 4. P0 cekirdek finansal oranlari (F01-F14), Turkiye makroekonomik serilerini (M01-M06),
    kuresel jeopolitik/ekonomik/finansal risk serilerini (R01-R04) ve rejim etkilesim
    degiskenlerini (X02-X03) acik gecikme/takvim varsayimlariyla esler; tarihsel
@@ -31,6 +31,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from inflation_adjustments import BASIS_PATH, price_levels, factor, basis_for
 from fetch_kap_financials_2010_2020 import SELECTED_COMPANIES
 from financial_quality import (
     FinancialValues, atomic_text, calendar_fx_change, cash_flow_total,
@@ -210,6 +211,23 @@ def extract_rows_from_biff8(file_path: Path) -> tuple[dict[str, str], list[tuple
                     break
             continue
 
+        # In some BIFF exports the generic headers and explicit dates disagree.
+        if c0_norm == "donem" and col_3m is not None:
+            intervals = {}
+            for j in range(1, min(8, len(r))):
+                match = re.fullmatch(r"01\.(01|04|07)\.(\d{4})\s*-\s*30\.(06|09)\.\2", str(r[j]).strip())
+                if match:
+                    start, year, end = match.groups()
+                    intervals[year, start, end] = j
+            if intervals:
+                year = max(k[0] for k in intervals)
+                for first, end in (("04", "06"), ("07", "09")):
+                    if (year,"01",end) in intervals and (year,first,end) in intervals:
+                        pair = intervals[year,"01",end], intervals[year,first,end]
+                        if pair != (col_ytd, col_3m):
+                            meta["date_columns"] = list(pair)
+                        col_ytd, col_3m = pair
+            continue
         c_ytd_raw = r[col_ytd] if col_ytd < len(r) else None
         c_3m_raw = r[col_3m] if (col_3m is not None and col_3m < len(r)) else None
 
@@ -239,8 +257,7 @@ RE_TITLE_VAL = re.compile(r'title="([^"]+)"', re.I | re.S)
 RE_INNER_TEXT = re.compile(r"<[^>]+>")
 
 
-def _parse_html_ctx_cells(row_html: str) -> tuple[float | None, float | None]:
-    """Extract (val_ytd, val_3m) from KAP HTML taxonomy context cells."""
+def _context_values(row_html: str):
     ctx_cells = RE_CTX_CELL.findall(row_html)
     parsed_vals: list[float | None] = []
     for cell_html in ctx_cells:
@@ -250,8 +267,14 @@ def _parse_html_ctx_cells(row_html: str) -> tuple[float | None, float | None]:
         else:
             txt_val = html.unescape(RE_INNER_TEXT.sub(" ", cell_html)).strip()
             parsed_vals.append(parse_number(txt_val))
+    return parsed_vals
+
+
+def _parse_html_ctx_cells(row_html: str, quarter_index=2) -> tuple[float | None, float | None]:
+    """Extract (val_ytd, val_3m) from KAP HTML taxonomy context cells."""
+    parsed_vals = _context_values(row_html)
     val_ytd = parsed_vals[0] if len(parsed_vals) >= 1 else None
-    val_3m = parsed_vals[2] if len(parsed_vals) >= 3 else None
+    val_3m = parsed_vals[quarter_index] if quarter_index is not None and len(parsed_vals) > quarter_index else None
     return val_ytd, val_3m
 
 
@@ -282,6 +305,44 @@ def extract_rows_from_html_xls(file_path: Path) -> tuple[dict[str, str], list[tu
         meta["consolidation"] = html.unescape(m_cons.group(1)).strip()
 
     rows: list[tuple[str, float | None, float | None]] = []
+    # Map explicit current-quarter dates rather than assuming a fixed value position.
+    quarter_index = 2
+    version = re.search(r"_(\d{4})_Q([1-4])", file_path.name)
+    if version and int(version[1]) >= 2021:
+        head = html_text[:10000]
+        stamp = re.search(r"Gönderim Tarihi:\s*(\d{2})\.(\d{2})\.(\d{4}) (\d{2}:\d{2}:\d{2})", head)
+        if stamp and f"Yıl:{version[1]}" in head and f"Periyot:{version[2]}" in head:
+            meta["published_at_header"] = f"{stamp[3]}-{stamp[2]}-{stamp[1]} {stamp[4]}"
+        # Keep comparative cells tied to the later disclosure, outside of training.
+        meta["contexts"] = {"headers": [], "rows": []}
+        for header in html_text.split("</tr>"):
+            cells = re.findall(r'class="context-header"[^>]*>(.*?)</td>', header, re.S)
+            if cells:
+                meta["contexts"]["headers"].append([" ".join(html.unescape(RE_INNER_TEXT.sub(" ", cell)).split()) for cell in cells])
+        if not m_unit:
+            meta["original_unit"] = "unknown"
+    match = re.search(r"_(\d{4})_Q([234])", file_path.name)
+    if match:
+        year, quarter = match[1], int(match[2])
+        expected = f"01.{3*quarter-2:02}.{year} - {QUARTER_END_DATES[quarter][3:]}.{3*quarter:02}.{year}"
+        if int(year) >= 2021:
+            quarter_index = None
+        for header in html_text.split("</tr>"):
+            if 'class="context-header"' not in header or "3 Aylık" not in header:
+                continue
+            cells = re.findall(r'class="context-header"[^>]*>(.*?)</td>', header, re.S)
+            dates = [re.sub(r"\s+", " ", RE_INNER_TEXT.sub(" ", cell)).strip() for cell in cells]
+            if any(expected in cell for cell in dates):
+                quarter_index = next(j for j,cell in enumerate(dates) if expected in cell)
+                meta["verified_annual_3m"] = quarter == 4
+                break
+
+    # KAP 716069 labels prior YTD as current 3m. Issuer PDF p. 5 and YTD agree.
+    if file_path.name == "TTRAK_2018_Q3_716069.xls":
+        if sha256(file_path) != "0d878451bd7b5e4eaaf0ba8442ea0e199eb342f4b21d98ead766c05db879c409":
+            raise ValueError("Recheck 716069 column order against the original PDF")
+        quarter_index = 1
+        meta["date_columns"] = [0,1]
     chunks = html_text.split('<tr class="')
     last_role = ""
     last_typed_row_is_basic_eps = False
@@ -323,7 +384,7 @@ def extract_rows_from_html_xls(file_path: Path) -> tuple[dict[str, str], list[tu
             label = html.unescape(m_lbl.group(1)).strip()
             if not label:
                 continue
-            val_ytd, val_3m = _parse_html_ctx_cells(ch)
+            val_ytd, val_3m = _parse_html_ctx_cells(ch, quarter_index)
             rows.append((label, val_ytd, val_3m))
             continue
 
@@ -342,7 +403,9 @@ def extract_rows_from_html_xls(file_path: Path) -> tuple[dict[str, str], list[tu
         if not label:
             continue
 
-        val_ytd, val_3m = _parse_html_ctx_cells(ch)
+        if "contexts" in meta:
+            meta["contexts"]["rows"].append([last_role, label, _context_values(ch)])
+        val_ytd, val_3m = _parse_html_ctx_cells(ch, quarter_index)
         rows.append((label, val_ytd, val_3m))
 
     return meta, rows
@@ -354,6 +417,9 @@ def parse_financial_rows(rows: list[tuple[str, float | None, float | None]], mul
     bölümlerine ayırarak T01-T17 ve F01-F14 kalemlerini tam TL cinsinden döndürür.
     """
     out = FinancialValues({
+        "net_monetary_gain_loss_ytd": None,
+        "net_monetary_gain_loss_3m_raw": None,
+        "cash_inflation_effect_ytd": None,
         "T01_hasilat_ytd": None,
         "T01_hasilat_3m_raw": None,
         "T02_satislarin_maliyeti_ytd": None,
@@ -763,6 +829,10 @@ def parse_financial_rows(rows: list[tuple[str, float | None, float | None]], mul
 
         # ---------------- 2. GELİR TABLOSU (IS) ----------------
         elif statement == "IS":
+            if re.match(r"^(net )?parasal (pozisyon )?(kazanc|kayip)", ln):
+                out["net_monetary_gain_loss_ytd"] = scale(v_ytd)
+                out["net_monetary_gain_loss_3m_raw"] = scale(v_3m)
+                continue
             if ln in ("satis gelirleri", "hasilat") and (out["T01_hasilat_ytd"] is None or out["T01_hasilat_ytd"] == 0):
                 if v_ytd is not None:
                     out["T01_hasilat_ytd"] = scale(v_ytd)
@@ -938,6 +1008,9 @@ def parse_financial_rows(rows: list[tuple[str, float | None, float | None]], mul
 
         # ---------------- 3. NAKİT AKIŞ TABLOSU (CF) ----------------
         elif statement == "CF":
+            if "nakit" in ln and "enflasyon etkisi" in ln:
+                out["cash_inflation_effect_ytd"] = scale(v_ytd)
+                continue
             total = cash_flow_total(ln)
             if total is not None:
                 field, priority = total
@@ -1191,6 +1264,8 @@ def load_catalog_dates() -> tuple[dict[tuple[str, int, int], tuple[str, str]], d
         return {}, {}
     data = json.loads(cat_path.read_text(encoding="utf-8"))
     disclosures = data.get("disclosures", [])
+    for snapshot in sorted((cat_path.parent / "kap_catalog_versions").glob("*.json")):
+        disclosures.extend(json.loads(snapshot.read_text())["disclosures"])
     donem_map = {
         "3 Aylık": 1,
         "03 Aylık": 1,
@@ -1281,54 +1356,74 @@ def derive_quarterly_flows(df):
         ("T07_ana_ortaklik_net_kari", "T07_ana_ortaklik_net_kari_ytd", "T07_ana_ortaklik_net_kari_3m_raw"),
     ]
 
-    for base_col, ytd_col, raw3m_col in is_flow_items:
-        if ytd_col not in df.columns or raw3m_col not in df.columns:
-            continue
-        prev_ytd = df.groupby(["ticker", "year"])[ytd_col].shift(1)
-        diff_ytd = df[ytd_col] - prev_ytd
-        q_col = f"{base_col}_ceyrek"
-        # Q4 is defined by the annual-minus-nine-month convention. For interim
-        # reports a supplied quarter value, including zero, takes precedence.
-        use_reported = df[raw3m_col].notna() & (df["quarter"] != 4)
-        df[q_col] = np.where(
-            df["quarter"] == 1,
-            df[ytd_col],
-            np.where(
-                use_reported,
-                df[raw3m_col],
-                diff_ytd,
-            ),
-        )
-        needs_previous_date |= (df["quarter"] != 1) & ~use_reported & df[q_col].notna()
-        for index, row in df.iterrows():
-            identity = (row["ticker"], int(row["year"]), int(row["quarter"]))
-            method = "q1_ytd" if row["quarter"] == 1 else "reported_3m" if use_reported.loc[index] else "ytd_difference"
-            quarter_methods.setdefault(identity, {})[q_col] = {"method": method, "current_component": ytd_col, "previous_component_required": method == "ytd_difference"}
-        df.drop(columns=[raw3m_col], inplace=True)
+    is_flow_items.append(("net_monetary_gain_loss", "net_monetary_gain_loss_ytd", "net_monetary_gain_loss_3m_raw"))
+    for base in ("T15_isletme_nakit_akisi","T16_yatirim_nakit_akisi","T17_finansman_nakit_akisi",
+                 "F15_amortisman_ve_itfa","F15_capex","cash_inflation_effect"):
+        is_flow_items.append((base, base+"_ytd", None))
 
-    for cf_base in [
-        "T15_isletme_nakit_akisi",
-        "T16_yatirim_nakit_akisi",
-        "T17_finansman_nakit_akisi",
-        "F15_amortisman_ve_itfa",
-        "F15_capex",
-    ]:
-        ytd_col = f"{cf_base}_ytd"
-        if ytd_col not in df.columns:
-            continue
-        prev_ytd = df.groupby(["ticker", "year"])[ytd_col].shift(1)
-        df[f"{cf_base}_ceyrek"] = np.where(df["quarter"] == 1, df[ytd_col], df[ytd_col] - prev_ytd)
-        needs_previous_date |= (df["quarter"] != 1) & df[f"{cf_base}_ceyrek"].notna()
-        for _, row in df.iterrows():
-            identity = (row["ticker"], int(row["year"]), int(row["quarter"]))
-            quarter_methods.setdefault(identity, {})[f"{cf_base}_ceyrek"] = {"method": "q1_ytd" if row["quarter"] == 1 else "ytd_difference", "current_component": ytd_col, "previous_component_required": row["quarter"] != 1}
-
-    if "source_available_at" in df:
-        current = pd.to_datetime(df["source_available_at"], errors="coerce")
-        previous = current.groupby(df["ticker"]).shift(1)
-        effective = pd.concat([current, previous.where(needs_previous_date)], axis=1).max(axis=1)
-        effective = effective.mask(current.isna() | (needs_previous_date & previous.isna()))
-        df["available_at"] = effective.dt.strftime("%Y-%m-%d %H:%M:%S")
+    levels = price_levels()
+    records = df.to_dict("index")
+    by_key = {(r["ticker"],r["year"],r["quarter"]): i for i,r in records.items()}
+    dates = pd.to_datetime(df["source_available_at"],errors="coerce") if "source_available_at" in df else None
+    for i, row in records.items():
+        ticker, year, q = key = row["ticker"], int(row["year"]), int(row["quarter"])
+        prev = records.get(by_key.get((ticker,year,q-1)))
+        if "accounting_regime" in row:
+            mult, release = factor(row, prev, levels)
+        else:
+            mult, release = (1. if prev and year < 2023 else np.nan), None
+        # Some issuers round the CPI multiplier to five decimals. Require both
+        # independent direct quarter amounts to reconcile before accepting that precision.
+        rounded_match = False
+        if release is not None and prev and "unit_multiplier" in row:
+            rounded = round(mult, 5)
+            tolerance = 2*max(row["unit_multiplier"], prev["unit_multiplier"]*mult)
+            rounded_match = True
+            for prefix in ("T01_hasilat", "T07_donem_net_kari"):
+                parts = [row.get(prefix+"_ytd"), prev.get(prefix+"_ytd"), row.get(prefix+"_3m_raw")]
+                if not all(pd.notna(x) for x in parts) or abs(parts[0]-parts[1]*rounded-parts[2]) > tolerance:
+                    rounded_match = False
+                    break
+        methods = quarter_methods[key] = {}
+        for base, ytd, raw in is_flow_items:
+            if ytd not in row:
+                continue
+            col = base + "_ceyrek"
+            reported = row.get(raw)
+            diff = row[ytd] - prev[ytd]*mult if prev and pd.notna(row[ytd]) and pd.notna(prev[ytd]) else np.nan
+            if q == 1:
+                value, method = row[ytd], "q1_ytd"
+            elif pd.notna(reported) and (q != 4 or row.get("verified_annual_3m") is True):
+                value, method = reported, "reported_3m"
+            elif pd.isna(mult):
+                value, method = np.nan, "incompatible_basis"
+            else:
+                value = diff
+                method = "indexed_difference" if release is not None else "ytd_difference"
+            required = method in ("indexed_difference","ytd_difference")
+            methods[col] = {"method": method, "current_component": ytd, "previous_component_required": required,
+                            "factor": mult if required else None}
+            if method == "reported_3m" and prev and pd.isna(mult):
+                methods[col].update(review=True, difference=None, reported=value, reason="incompatible_basis")
+            if method == "reported_3m" and pd.notna(diff) and "unit_multiplier" in row:
+                tolerance = 2*max(row["unit_multiplier"], prev["unit_multiplier"]*mult)
+                if abs(value-diff) > tolerance:
+                    if rounded_match and abs(row[ytd]-prev[ytd]*rounded-value) <= tolerance:
+                        methods[col].update(reconciliation="rounded_factor_5dp", factor=rounded,
+                                            unrounded_difference=diff, reported=value)
+                    else:
+                        methods[col].update(review=True, difference=diff, reported=value)
+            df.at[i,col] = value
+            if required and pd.notna(value):
+                needs_previous_date.at[i] = True
+        if dates is not None:
+            dependencies = [dates.at[i], pd.Timestamp(row.get("basis_available_at",dates.at[i]))]
+            if needs_previous_date.at[i]:
+                dependencies.append(pd.Timestamp(prev.get("basis_available_at",prev["source_available_at"])))
+                if release is not None:
+                    dependencies.append(release)
+            df.at[i,"available_at"] = max(dependencies).strftime("%Y-%m-%d %H:%M:%S") if all(pd.notna(d) for d in dependencies) else None
+    df.drop(columns=[raw for _,_,raw in is_flow_items if raw in df], inplace=True)
     return df, quarter_methods
 
 
@@ -1350,17 +1445,24 @@ def select_source_files(paths, by_disc_idx):
     return file_map
 
 
-def build_dataset(*, return_quality=False):
+def build_dataset(*, return_quality=False, start_year=2010, end_year=2020, end_quarter=4):
+    basis_evidence = json.loads(BASIS_PATH.read_text())
     cat_dates, by_disc_idx = load_catalog_dates()
     file_map = select_source_files(KAP_RAW_DIR.glob("*.xls"), by_disc_idx)
 
     records: list[dict[str, Any]] = []
     report_audits = {}
+    missing_reports = []
     quarter_methods = {}
     for ticker, comp_info in SELECTED_COMPANIES.items():
-        for yr in range(2010, 2021):
+        for yr in range(start_year, end_year+1):
             for q in [1, 2, 3, 4]:
+                if yr == end_year and q > end_quarter:
+                    continue
                 fp = file_map.get((ticker, yr, q))
+                if not fp or not fp.is_file():
+                    missing_reports.append(f"{ticker}:{yr}Q{q}")
+                    continue
                 period_end = f"{yr}-{QUARTER_END_DATES[q]}"
                 row_data: dict[str, Any] = {
                     "ticker": ticker,
@@ -1431,6 +1533,8 @@ def build_dataset(*, return_quality=False):
                             "disclosure_index": "626866",
                             "evidence_available_at": unit_correction_evidence_at,
                         }
+                    if "contexts" in meta:
+                        report_audit["raw_contexts"] = meta["contexts"]
                     report_audit["embedded_csv_rows_recovered"] = meta.get("embedded_csv_rows_recovered", 0)
                     row_data["source_file"] = str(fp.relative_to(ROOT_DIR))
                     row_data["source_sha256"] = sha256(fp)
@@ -1478,7 +1582,26 @@ def build_dataset(*, return_quality=False):
                     row_data.update(fin)
                     report_audits[(ticker, yr, q)] = report_audit
 
-                records.append(row_data)
+                    row_data["verified_annual_3m"] = meta.get("verified_annual_3m", False)
+                    if meta.get("date_columns"):
+                        report_audit["date_columns"] = meta["date_columns"]
+                        report_audit["flags"].append("date_columns_corrected")
+                    if not re.search(r"\b(TL|TRY)\b|Türk Lirası", orig_unit, re.I):
+                        row_data["currency"] = "unknown"
+                    row_data.update(basis_for(row_data,basis_evidence))
+                    if row_data["accounting_regime"] == "unknown" or row_data["currency"] != "TRY":
+                        report_audit["flags"].append("unknown_basis")
+                    if fn_idx and not pub_by_idx and hdr_pub:
+                        row_data["publication_status"] = "header_only"
+                        report_audit["flags"].append("first_version_unverified")
+                    elif fn_idx and not pub_by_idx:
+                        row_data["publication_status"] = "unknown_version_time"
+                        row_data["source_available_at"] = ""
+                        row_data["basis_available_at"] = ""
+                        report_audit["flags"].append("unknown_version_time")
+                    records.append(row_data)
+    if not records:
+        raise ValueError("No reports in requested interval")
 
     df = pd.DataFrame(records)
     df.sort_values(["ticker", "year", "quarter"], inplace=True)
@@ -1486,6 +1609,16 @@ def build_dataset(*, return_quality=False):
 
     df, quarter_methods = derive_quarterly_flows(df)
 
+    for i, row in df.iterrows():
+        key = (row.ticker, row.year, row.quarter)
+        flags = report_audits[key]["flags"]
+        for code, field in (("T01","T01_hasilat_ceyrek"),("T07","T07_donem_net_kari_ceyrek")):
+            if quarter_methods[key][field].get("review"):
+                flags.append("quarter_review_"+code)
+            if quarter_methods[key][field]["method"] == "incompatible_basis":
+                flags.append("incompatible_basis_"+code)
+            df.at[i,code+"_quarter_method"] = quarter_methods[key][field]["method"]
+        df.at[i,"qa_flags"] = "|".join(sorted(set(flags)))
     df["F07_net_finansman_ytd"] = df["F07_finansman_geliri_ytd"] + df["T05_finansman_gideri_ytd"]
     df["F07_net_finansman_ceyrek"] = df["F07_finansman_geliri_ceyrek"] + df["T05_finansman_gideri_ceyrek"]
 
@@ -1502,6 +1635,14 @@ def build_dataset(*, return_quality=False):
 
     df["F01_hasilat_qoq_buyume"] = df.groupby("ticker", group_keys=False)["T01_hasilat_ceyrek"].pct_change(1, fill_method=None)
     df["F01_hasilat_yoy_buyume"] = df.groupby("ticker", group_keys=False)["T01_hasilat_ceyrek"].pct_change(4, fill_method=None)
+    for dist, suffix in [(1,"qoq"), (4,"yoy")]:
+        lag = df.groupby("ticker")[["year","quarter","accounting_regime","consolidation","qa_flags"]].shift(dist)
+        comparable = ((df.year*4+df.quarter-lag.year*4-lag.quarter == dist)
+                      & df.accounting_regime.eq("nominal") & lag.accounting_regime.eq("nominal")
+                      & df.consolidation.eq(lag.consolidation)
+                      & ~df.qa_flags.str.contains("quarter_review_T01")
+                      & ~lag.qa_flags.str.contains("quarter_review_T01",na=False))
+        df.loc[~comparable,"F01_hasilat_"+suffix+"_buyume"] = np.nan
     df["F03_brut_kar_marji"] = df["T03_brut_kar_ceyrek"] / rev_q
     # Overall gross profit can include a finance business while Hasılat is the
     # commercial revenue line. Do not publish an ordinary gross margin for it.
@@ -1537,12 +1678,15 @@ def build_dataset(*, return_quality=False):
         df["R03_OFR_FSI_60d_mean"] * df["F13_kisa_finansal_borc_aktif_orani"]
     )
 
-    df.replace([np.inf, -np.inf], np.nan, inplace=True)
+    df.drop(columns="verified_annual_3m",inplace=True)
+    numeric = df.select_dtypes(include="number").columns
+    df[numeric] = df[numeric].replace([np.inf, -np.inf], np.nan)
     missing = missing_details(df, report_audits, quarter_methods)
     quality = {
         "reports": [{"ticker": key[0], "year": key[1], "quarter": key[2], **value,
                      "quarter_methods": quarter_methods.get(key, {})} for key, value in report_audits.items()],
         "missing_values": missing,
+        "missing_reports": missing_reports,
     }
     return (df, quality) if return_quality else df
 
@@ -1614,7 +1758,7 @@ def merge_external_macro_and_risk(df: pd.DataFrame) -> pd.DataFrame:
             d_df_fx = d_df_fx.merge(changes, on="date", how="left")
         df["t0_dt"] = pd.to_datetime(df["period_end_date"])
         fx_cols = ["date", "M01_USDTRY_seviye", "M01_USDTRY_90g_degisim_pct", "M02_EURTRY_seviye", "M02_EURTRY_90g_degisim_pct"]
-        merged = pd.merge_asof(df.sort_values("t0_dt"), d_df_fx[fx_cols].sort_values("date"), left_on="t0_dt", right_on="date", direction="backward")
+        merged = pd.merge_asof(df.sort_values("t0_dt"), d_df_fx[fx_cols].sort_values("date"), left_on="t0_dt", right_on="date", direction="backward", tolerance=pd.Timedelta(days=7))
         ofr = ofr_available_series(d_df)
         merged = pd.merge_asof(merged.sort_values("t0_dt"), ofr, left_on="t0_dt", right_on="ofr_assumed_available_at", direction="backward")
         for col in ("ofr_observation_date", "ofr_assumed_available_at"):
@@ -1666,13 +1810,23 @@ def save_dataset(dataset, output_dir=None, *, quality):
         atomic_text(path, text)
     save_jsonl_gzip(quality_dir / "financial_sources.jsonl.gz", quality["reports"])
     save_jsonl_gzip(quality_dir / "missing_values.jsonl.gz", quality["missing_values"])
+    review_rows = []
+    for report in quality["reports"]:
+        for name, meta in report["quarter_methods"].items():
+            if name in ("T01_hasilat_ceyrek","T07_donem_net_kari_ceyrek") and meta.get("review"):
+                review_rows.append({"ticker":report["ticker"], "period":f"{report['year']}Q{report['quarter']}",
+                                    "field":name,"reported":meta["reported"],"difference":meta["difference"]})
+    save_json(quality_dir/"quarter_review.json", review_rows)
     summary = {
+        "missing_reports": quality.get("missing_reports", []),
         "rows": len(dataset), "columns": len(dataset.columns),
         "missing_by_column": {c: int(dataset[c].isna().sum() + dataset[c].eq("").sum()) for c in dataset.columns if c != "qa_flags"},
         "missing_reason_counts": dict(Counter(r["reason"] for r in quality["missing_values"])),
         "flagged_reports": [{"ticker": r["ticker"], "year": r["year"], "quarter": r["quarter"], "flags": r["flags"]} for r in quality["reports"] if r["flags"]],
         "fully_point_in_time_verified": False,
         "known_limitations": [
+            "CPI levels use archived tables, unverified release timestamps use next month end.",
+            "Unresolved quarterly differences are excluded per target in the matrix.",
             "Monthly macro publication dates and historical vintages are not reconstructed.",
             "OFR availability uses a declared US federal calendar estimate, not historical release timestamps.",
             "Mixed financial/commercial income statement scopes need separate validation.",
@@ -1682,14 +1836,17 @@ def save_dataset(dataset, output_dir=None, *, quality):
     }
     save_json(quality_dir / "summary.json", summary)
     manifest = {
-        "schema_version": 2,
+        "schema_version": 3,
+        "inflation_sha256": sha256(Path(__file__).with_name("inflation_adjustments.py")),
+        "basis_sha256": sha256(BASIS_PATH),
         "timestamp_timezone": "Europe/Istanbul for KAP timestamps; daily market series retain source date conventions",
         "csv_files": [{"path": str(path.relative_to(ROOT_DIR)) if path.is_relative_to(ROOT_DIR) else str(path), "sha256": sha256(path)} for path in paths],
         "parser_sha256": sha256(Path(__file__)),
         "quality_code_sha256": sha256(Path(__file__).with_name("financial_quality.py")),
+        "catalog_versions": {f.name:sha256(f) for f in (ROOT_DIR/"data/kap_catalog_versions").glob("*.json")},
         "catalog_sha256": sha256(ROOT_DIR / "data/kap_fr_catalog_2010_2020.json"),
-        "external_sha256": {name: sha256(EXTERNAL_DIR / name) for name in ("monthly_macro_and_risk.csv", "daily_fx_and_fsi.csv")},
-        "diagnostics_sha256": {name: sha256(quality_dir / name) for name in ("financial_sources.jsonl.gz", "missing_values.jsonl.gz", "summary.json")},
+        "external_sha256": {name: sha256(EXTERNAL_DIR / name) for name in ("monthly_macro_and_risk.csv", "daily_fx_and_fsi.csv", "cpi_levels.csv")},
+        "diagnostics_sha256": {name: sha256(quality_dir / name) for name in ("financial_sources.jsonl.gz", "missing_values.jsonl.gz", "summary.json", "quarter_review.json")},
     }
     save_json(quality_dir / "manifest.json", manifest)
     return summary
@@ -1697,10 +1854,17 @@ def save_dataset(dataset, output_dir=None, *, quality):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build financial observations and source/missingness diagnostics; does not train a model.")
+    parser.add_argument("--start-year",type=int,default=2010)
+    parser.add_argument("--end-year",type=int,default=2020)
+    parser.add_argument("--end-quarter",type=int,choices=range(1,5),default=4)
     parser.add_argument("--output-dir", type=Path, help="Build into a separate directory instead of replacing the canonical copies.")
     args = parser.parse_args()
     print("Veri seti ve kaynak/eksiklik denetimi olusturuluyor...", flush=True)
-    dataset, quality = build_dataset(return_quality=True)
+    if (args.start_year,args.end_year,args.end_quarter) != (2010,2020,4):
+        OUTPUT_CSV = ROOT_DIR / "data" / f"bist_bilanco_tahmini_{args.start_year}_{args.end_year}.csv"
+        if args.output_dir is None:
+            parser.error("Use a separate --output-dir for extended or partial releases")
+    dataset, quality = build_dataset(return_quality=True,start_year=args.start_year,end_year=args.end_year,end_quarter=args.end_quarter)
     summary = save_dataset(dataset, args.output_dir, quality=quality)
     print(f"Uretildi: {summary['rows']} satir, {summary['columns']} sutun. Eksiklik nedenleri: {summary['missing_reason_counts']}")
     print("Bu cikti otomatik olarak PIT-dogrulanmis veya egitime hazir sayilmaz; quality/summary.json dosyasini inceleyin.")

@@ -11,6 +11,7 @@ canonical dataset, training matrix, parser script, or quality manifest.
 
 from __future__ import annotations
 
+import argparse
 import collections
 import csv
 import gzip
@@ -748,6 +749,8 @@ def load_statement_disclosure_map(
     if not CATALOG_JSON.is_file():
         return {}, {}
     data = json.loads(CATALOG_JSON.read_text(encoding="utf-8"))
+    for file in sorted((CATALOG_JSON.parent/"kap_catalog_versions").glob("*.json")):
+        data["disclosures"].extend(json.loads(file.read_text())["disclosures"])
     alias_map = {"KRDMA": "KRDMD", "KRDMB": "KRDMD", "KRDMD": "KRDMD"}
     donem_map = {
         "3 Aylık": 1, "03 Aylık": 1, "1. Çeyrek": 1,
@@ -797,6 +800,12 @@ def load_statement_disclosure_map(
 
 
 def main() -> None:
+    global CANONICAL_CSV, MISSING_JSONL_GZ, OUT_AUDIT_CSV
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--canonical", type=Path, default=CANONICAL_CSV)
+    CANONICAL_CSV = parser.parse_args().canonical
+    MISSING_JSONL_GZ = CANONICAL_CSV.parent / "quality" / "missing_values.jsonl.gz"
+    OUT_AUDIT_CSV = MISSING_JSONL_GZ.with_name("missing_audit_with_links.csv")
     with CANONICAL_CSV.open("r", encoding="utf-8-sig", newline="") as f:
         canonical_map = {
             (r["ticker"], r["observation_period"]): r for r in csv.DictReader(f)
@@ -935,7 +944,7 @@ def main() -> None:
     if parse_errors:
         for fp, err in parse_errors[:5]:
             print(f"  PARSE ERROR {fp}: {err}")
-    print(f"Output CSV      : {OUT_AUDIT_CSV.relative_to(ROOT_DIR)}")
+    print(f"Output CSV      : {OUT_AUDIT_CSV}")
 
     print("\n=== OVERALL VERDICT COUNTS ===")
     total_audit = max(1, len(audit_rows))

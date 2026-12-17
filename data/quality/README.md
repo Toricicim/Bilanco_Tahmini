@@ -1,5 +1,7 @@
 # Kaynak ve eksiklik denetimi
 
+`quarter_review_b46e3f9.csv` ilk 71 bulgunun sabit kaydıdır. `quarter_review.json` mevcut T01 ve T07 kontrolleridir. `tms29_comparison_2023q3.csv` ayrı bir geriye dönük deneydir. [Yöntem ve sınırlar](../../docs/model_oncesi/TMS29.md).
+
 Bu dosyalar `scripts/parse_and_build_dataset.py` tarafından kanonik `data/bist_bilanco_tahmini_2010_2020.csv` ile birlikte üretilir.
 
 - `manifest.json`: CSV, ayrıştırıcı, kalite yardımcıları, KAP kataloğu, dış veri önbellekleri ve denetim dosyalarının SHA-256 özetleri. En son yazılır; tamamlanmış üretimin dosyalarıyla eşleşmelidir.

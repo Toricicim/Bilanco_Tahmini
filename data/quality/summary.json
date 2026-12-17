@@ -1,6 +1,7 @@
 {
+  "missing_reports": [],
   "rows": 1320,
-  "columns": 157,
+  "columns": 169,
   "missing_by_column": {
     "ticker": 0,
     "company_name": 0,
@@ -23,6 +24,8 @@
     "source_available_at": 0,
     "earliest_known_publication_at": 0,
     "publication_status": 0,
+    "net_monetary_gain_loss_ytd": 1303,
+    "cash_inflation_effect_ytd": 1320,
     "T01_hasilat_ytd": 0,
     "T02_satislarin_maliyeti_ytd": 1,
     "T03_brut_kar_ytd": 0,
@@ -66,39 +69,49 @@
     "T17_finansman_nakit_akisi_ytd": 8,
     "F15_amortisman_ve_itfa_ytd": 21,
     "F15_capex_ytd": 77,
-    "T01_hasilat_ceyrek": 0,
-    "T02_satislarin_maliyeti_ceyrek": 1,
-    "T03_brut_kar_ceyrek": 0,
-    "T04_esas_faaliyet_kari_ceyrek": 1,
-    "F16_pazarlama_giderleri_ceyrek": 120,
-    "F16_genel_yonetim_giderleri_ceyrek": 8,
-    "F16_ar_ge_giderleri_ceyrek": 453,
-    "T05_finansman_gideri_ceyrek": 15,
-    "F07_finansman_geliri_ceyrek": 89,
-    "vergi_oncesi_kar_zarar_ceyrek": 0,
-    "T06_vergi_gideri_geliri_ceyrek": 10,
-    "T07_donem_net_kari_ceyrek": 0,
-    "T07_ana_ortaklik_net_kari_ceyrek": 142,
-    "T15_isletme_nakit_akisi_ceyrek": 0,
-    "T16_yatirim_nakit_akisi_ceyrek": 10,
-    "T17_finansman_nakit_akisi_ceyrek": 11,
-    "F15_amortisman_ve_itfa_ceyrek": 22,
-    "F15_capex_ceyrek": 86,
+    "accounting_regime": 0,
+    "functional_currency": 0,
+    "presentation_currency": 0,
+    "vintage_id": 0,
+    "price_level_date": 1320,
+    "basis_available_at": 0,
+    "T01_hasilat_ceyrek": 2,
+    "T02_satislarin_maliyeti_ceyrek": 3,
+    "T03_brut_kar_ceyrek": 2,
+    "T04_esas_faaliyet_kari_ceyrek": 3,
+    "F16_pazarlama_giderleri_ceyrek": 122,
+    "F16_genel_yonetim_giderleri_ceyrek": 10,
+    "F16_ar_ge_giderleri_ceyrek": 455,
+    "T05_finansman_gideri_ceyrek": 17,
+    "F07_finansman_geliri_ceyrek": 91,
+    "vergi_oncesi_kar_zarar_ceyrek": 2,
+    "T06_vergi_gideri_geliri_ceyrek": 12,
+    "T07_donem_net_kari_ceyrek": 2,
+    "T07_ana_ortaklik_net_kari_ceyrek": 144,
+    "net_monetary_gain_loss_ceyrek": 1301,
+    "T15_isletme_nakit_akisi_ceyrek": 5,
+    "T16_yatirim_nakit_akisi_ceyrek": 15,
+    "T17_finansman_nakit_akisi_ceyrek": 16,
+    "F15_amortisman_ve_itfa_ceyrek": 27,
+    "F15_capex_ceyrek": 90,
+    "cash_inflation_effect_ceyrek": 1320,
     "available_at": 0,
+    "T01_quarter_method": 0,
+    "T07_quarter_method": 0,
     "F07_net_finansman_ytd": 91,
-    "F07_net_finansman_ceyrek": 93,
+    "F07_net_finansman_ceyrek": 95,
     "hisse_basina_kar_ytd": 141,
-    "hisse_basina_kar_ceyrek": 143,
-    "F01_hasilat_qoq_buyume": 30,
-    "F01_hasilat_yoy_buyume": 120,
-    "F03_brut_kar_marji": 84,
-    "F04_esas_faaliyet_marji": 1,
-    "F05_net_kar_marji": 0,
-    "F06_cfo_aktif_orani": 0,
-    "F06_tahakkuk_aktif_orani": 0,
+    "hisse_basina_kar_ceyrek": 145,
+    "F01_hasilat_qoq_buyume": 116,
+    "F01_hasilat_yoy_buyume": 206,
+    "F03_brut_kar_marji": 86,
+    "F04_esas_faaliyet_marji": 3,
+    "F05_net_kar_marji": 2,
+    "F06_cfo_aktif_orani": 5,
+    "F06_tahakkuk_aktif_orani": 5,
     "F09_nakit_aktif_orani": 0,
-    "F10_alacak_satis_orani": 658,
-    "F11_stok_maliyet_orani": 27,
+    "F10_alacak_satis_orani": 659,
+    "F11_stok_maliyet_orani": 29,
     "F12_ticari_borc_maliyet_orani": 808,
     "F13_finansal_borc_aktif_orani": 130,
     "F13_kisa_finansal_borc_aktif_orani": 14,
@@ -106,9 +119,9 @@
     "F14_ozkaynak_aktif_orani": 0,
     "F14_borc_ozkaynak_orani": 9,
     "F15_maddi_duran_varlik_aktif_orani": 0,
-    "F15_capex_hasilat_orani": 86,
-    "F16_pazarlama_hasilat_orani": 120,
-    "F16_genel_yonetim_hasilat_orani": 8,
+    "F15_capex_hasilat_orani": 90,
+    "F16_pazarlama_hasilat_orani": 122,
+    "F16_genel_yonetim_hasilat_orani": 10,
     "F18_ertelenmis_gelir_kisa_aktif_orani": 423,
     "macro_observation_month": 0,
     "industrial_production_observation_month": 0,
@@ -160,16 +173,68 @@
     "X03_ofr_fsi_x_kisa_borc_aktif": 14
   },
   "missing_reason_counts": {
+    "not_applicable_nominal": 6564,
     "source_value_unavailable": 1340,
-    "missing_component": 4613,
+    "missing_component": 4644,
     "unresolved_source_or_mapping": 2755,
-    "missing_quarter_component": 968,
+    "missing_quarter_component": 967,
     "insufficient_history": 150,
     "external_observation_unavailable": 30,
     "non_positive_equity": 9,
+    "missing_history_or_zero_base": 172,
+    "incompatible_basis": 51,
     "income_statement_scope_mismatch": 84
   },
   "flagged_reports": [
+    {
+      "ticker": "LOGO",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "date_columns_corrected"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "date_columns_corrected"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2011,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2011,
+      "quarter": 4,
+      "flags": [
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
     {
       "ticker": "ALCTL",
       "year": 2010,
@@ -195,11 +260,45 @@
       ]
     },
     {
+      "ticker": "ALCTL",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
       "ticker": "KAREL",
       "year": 2012,
       "quarter": 1,
       "flags": [
         "correction_uses_later_comparative"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2020,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01"
       ]
     },
     {
@@ -237,9 +336,25 @@
     {
       "ticker": "AYGAZ",
       "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2010,
       "quarter": 3,
       "flags": [
         "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
       ]
     },
     {
@@ -251,11 +366,95 @@
       ]
     },
     {
+      "ticker": "AKSEN",
+      "year": 2016,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
       "ticker": "ZOREN",
       "year": 2010,
       "quarter": 3,
       "flags": [
-        "selected_version_later_than_earliest"
+        "selected_version_later_than_earliest",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2015,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2016,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2017,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2018,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "date_columns_corrected"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "date_columns_corrected"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2011,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2013,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01"
       ]
     },
     {
@@ -284,6 +483,32 @@
       ]
     },
     {
+      "ticker": "CLEBI",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2013,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2018,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
       "ticker": "RYSAS",
       "year": 2010,
       "quarter": 1,
@@ -296,7 +521,9 @@
       "year": 2010,
       "quarter": 2,
       "flags": [
-        "selected_version_later_than_earliest"
+        "selected_version_later_than_earliest",
+        "date_columns_corrected",
+        "quarter_review_T01"
       ]
     },
     {
@@ -316,6 +543,22 @@
       ]
     },
     {
+      "ticker": "RYSAS",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2012,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
       "ticker": "GSDDE",
       "year": 2010,
       "quarter": 1,
@@ -328,7 +571,8 @@
       "year": 2010,
       "quarter": 2,
       "flags": [
-        "non_standard_financial_leasing_bs_schema"
+        "non_standard_financial_leasing_bs_schema",
+        "quarter_review_T01"
       ]
     },
     {
@@ -424,7 +668,9 @@
       "year": 2013,
       "quarter": 2,
       "flags": [
-        "mixed_activity_income_statement"
+        "mixed_activity_income_statement",
+        "quarter_review_T01",
+        "quarter_review_T07"
       ]
     },
     {
@@ -432,7 +678,8 @@
       "year": 2013,
       "quarter": 3,
       "flags": [
-        "mixed_activity_income_statement"
+        "mixed_activity_income_statement",
+        "quarter_review_T01"
       ]
     },
     {
@@ -488,7 +735,8 @@
       "year": 2015,
       "quarter": 2,
       "flags": [
-        "mixed_activity_income_statement"
+        "mixed_activity_income_statement",
+        "quarter_review_T01"
       ]
     },
     {
@@ -496,7 +744,8 @@
       "year": 2015,
       "quarter": 3,
       "flags": [
-        "mixed_activity_income_statement"
+        "mixed_activity_income_statement",
+        "quarter_review_T01"
       ]
     },
     {
@@ -520,7 +769,8 @@
       "year": 2016,
       "quarter": 2,
       "flags": [
-        "mixed_activity_income_statement"
+        "mixed_activity_income_statement",
+        "quarter_review_T01"
       ]
     },
     {
@@ -676,6 +926,23 @@
       ]
     },
     {
+      "ticker": "TAVHL",
+      "year": 2019,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2013,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
       "ticker": "TOASO",
       "year": 2010,
       "quarter": 1,
@@ -787,7 +1054,8 @@
       "quarter": 2,
       "flags": [
         "mixed_activity_income_statement",
-        "selected_version_later_than_earliest"
+        "selected_version_later_than_earliest",
+        "quarter_review_T07"
       ]
     },
     {
@@ -1043,6 +1311,14 @@
     },
     {
       "ticker": "TTRAK",
+      "year": 2012,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
       "year": 2014,
       "quarter": 2,
       "flags": [
@@ -1055,6 +1331,55 @@
       "quarter": 4,
       "flags": [
         "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2018,
+      "quarter": 3,
+      "flags": [
+        "date_columns_corrected"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2011,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2015,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
       ]
     },
     {
@@ -1063,6 +1388,40 @@
       "quarter": 3,
       "flags": [
         "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2016,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2018,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2018,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
       ]
     },
     {
@@ -1090,6 +1449,14 @@
       ]
     },
     {
+      "ticker": "AEFES",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
       "ticker": "EREGL",
       "year": 2015,
       "quarter": 1,
@@ -1098,11 +1465,234 @@
       ]
     },
     {
+      "ticker": "KRDMD",
+      "year": 2018,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2011,
+      "quarter": 4,
+      "flags": [
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2011,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2012,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2012,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2013,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2014,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2014,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2015,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2015,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2016,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2016,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2017,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2017,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2018,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2018,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2019,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2019,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2020,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2020,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
       "ticker": "SARKY",
       "year": 2010,
       "quarter": 3,
       "flags": [
         "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2012,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01"
       ]
     },
     {
@@ -1116,6 +1706,8 @@
   ],
   "fully_point_in_time_verified": false,
   "known_limitations": [
+    "CPI levels use archived tables, unverified release timestamps use next month end.",
+    "Unresolved quarterly differences are excluded per target in the matrix.",
     "Monthly macro publication dates and historical vintages are not reconstructed.",
     "OFR availability uses a declared US federal calendar estimate, not historical release timestamps.",
     "Mixed financial/commercial income statement scopes need separate validation.",

@@ -4,6 +4,15 @@ Her commit için kayıt eklenir; **en yeni kayıt üstte** durur. Çalışmaya b
 
 Kayıt aynı committe değişiklikle birlikte bulunmalı. Küçük değişiklik için kısa kayıt yeterlidir. Yeni commitin kendi hash'i yerine benzersiz kayıt kimliği ve commit başlığı yazılır; hash eklemek amacıyla ikinci commit oluşturulmaz. `git log --oneline -- docs/GELISTIRME_GUNLUGU.md` kayıtların Git geçmişini gösterir. İlk iki tarihsel kayıt, günlük oluşturulurken mevcut commitlerden geriye dönük özetlenmiştir; eski commitler değiştirilmemiştir.
 
+## 2026-12-17 — TMS 29, veri genişletme ve tek çeyrek denetimi
+
+- **Kayıt ID** `2026-12-17-tms29-pilot`. Önerilen commit başlığı `feat(data): extend KAP panel and guard TMS 29 quarterly targets`.
+- **Amaç** Farklı satın alma gücü ve konsolidasyon kapsamındaki kümülatif değerlerden hatalı çeyrek üretimini önlemek. 2010–2020 sürümünü ayrı tutarak 2026Q3’e uzanmak.
+- **Veri** 690 yeni ham rapor, 2021–2026 katalogları ve 203 aylık TÜFE düzeyi eklendi. KAP indirmesi yerelden devam eder ve 429 için artan süre bekler. Makro önbelleği yenilendi. Tam panel 30 × 67, dört ufuk 8.040 satır. [Kapsam, hesaplar ve kaynaklar](model_oncesi/TMS29.md).
+- **Kalite** İlk 71 incelemede LOGO ve THYAO 2010Q2/Q3, TTRAK 2018Q3 düzeltildi. 66 eski bulgu açık. CEMTS ve NETAS 2011Q4, ALCTL 2022Q4 kapsam değişiminde tek çeyrek boş. 2023Q4 yıllık değerler saklandı. Yeniden değerlenmiş YTD farkı ve iki finansal satırda beş ondalık katsayı uzlaşması sınandı. Beş şirketin 2023Q3 tutarları 2024Q3 karşılaştırmalarıyla ayrı CSV’de eşlendi.
+- **Deney** I01–I05, E6–E9, hedef maskeleri ve ters TL dönüşümü [sözlükte](model_oncesi/degiskenler.json) ve [kullanım rehberinde](model_oncesi/DEGISKEN_DURUMU_VE_EKSIKLER.md). 2025 dönem sonu ortak örnekleminde 12 satırla geçmiş, mevsimsel ve Ridge karşılaştırması yapıldı. Sığ orman ve ağırlık deneyleri çalıştırılmadı. 2026 başarı ölçümü için kullanılmadı.
+- **Kontrol** 48 test geçti. Her iki veri ve matris denetimi hata vermeden açık incelemeler nedeniyle kod 2 döndürdü. 2010–2020 için 4.095 eksik hücrede 0 okuma hatası. 317 bildirimde muhasebe rejimi, tarihsel veri sürümleri ve M03/M06 kapsamı bekliyor. Tam zamanlı kullanılabilirlik onayı verilmedi.
+
 ## 2026-11-20 — Parser, 2010–2016Q1 KAP linki ve PIT eğitim matrisi temizliği
 
 - **Kayıt ID:** `2026-11-20-parser-kap-link-ve-pit-matrisi-temizligi`

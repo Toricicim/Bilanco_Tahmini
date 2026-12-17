@@ -1,7 +1,7 @@
 """
 build_training_matrix.py
 ========================
-P0-C Sızıntısız (Point-in-Time) Karma Frekanslı Nowcasting Eğitim Matrisi Üreticisi.
+P0-C Tarih kesimli (Point-in-Time) Karma Frekanslı Nowcasting Eğitim Matrisi Üreticisi.
 
 AGENTS.md P0-C kurallarına uygun olarak:
 1. Kanonik gözlem tablosunu (data/bist_bilanco_tahmini_2010_2020.csv) değiştirmeden okur.
@@ -9,7 +9,7 @@ AGENTS.md P0-C kurallarına uygun olarak:
    için belirli bilgi kesim ufukları (horizon_days in {30, 60, 90, 120}) tanımlar.
 3. Her t0 kesim anında:
    - Hedef raporun zaten açıklanıp açıklanmadığını (already_published_at_t0 = report_available_at <= t0)
-     işaretler (+120g ufkunda erken açıklanan 174 rapor maskelenir).
+     işaretler (+120g ufkunda erken açıklanan rapor maskelenir).
    - Yalnız available_at <= t0 koşulunu sağlayan geçmiş finansal raporlardan (last_known, lag2, lag4)
      özellik üretir; hedef dönemin toplam varlığını ölçekleme için asla kullanmaz.
    - Günlük serilerden (USDTRY, EURTRY, OFR FSI [+2 ABD iş günü], GPRD [+7 takvim günü])
@@ -33,7 +33,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from financial_quality import atomic_text, compute_in_quarter_trajectories
+from inflation_adjustments import pit_features, price_levels
+from financial_quality import save_json, sha256, atomic_text, compute_in_quarter_trajectories
 from parse_and_build_dataset import EXTERNAL_DIR, OUTPUT_CSV, QUARTER_END_DATES, QUARTER_START_DATES, ROOT_DIR
 
 DEFAULT_MATRIX_CSV = ROOT_DIR / "data" / "training_matrix_pit_2010_2020.csv"
@@ -59,13 +60,27 @@ def build_training_matrix(
     external_dir: Path = EXTERNAL_DIR,
     horizons: tuple[int, ...] = HORIZONS,
 ) -> pd.DataFrame:
+    levels = price_levels(external_dir / "cpi_levels.csv")
     df = pd.read_csv(canonical_csv)
+    if df.duplicated(["ticker","year","quarter"]).any():
+        raise ValueError("Resolve report versions before building the matrix")
+    df["period_id"] = df.year*4 + df.quarter
+    df["early_dt"] = pd.to_datetime(df.earliest_known_publication_at, errors="coerce")
+    # Never propagate an unresolved source into lags, ratios or scaled targets.
+    for code, columns in {
+        "T01": ["T01_hasilat_ceyrek","F03_brut_kar_marji","F04_esas_faaliyet_marji","F05_net_kar_marji",
+                "F15_capex_hasilat_orani","F16_pazarlama_hasilat_orani","F16_genel_yonetim_hasilat_orani"],
+        "T07": ["T07_donem_net_kari_ceyrek","F05_net_kar_marji","F06_tahakkuk_aktif_orani"]
+    }.items():
+        df.loc[df.qa_flags.fillna("").astype(str).str.contains("quarter_review_"+code),columns] = np.nan
     df.sort_values(["ticker", "year", "quarter"], inplace=True)
     df.reset_index(drop=True, inplace=True)
 
     df["available_at_dt"] = pd.to_datetime(df["available_at"], errors="coerce")
     df["report_available_at_dt"] = pd.to_datetime(df["report_available_at"], errors="coerce")
 
+    if df["available_at_dt"].lt(df["report_available_at_dt"]).any():
+        raise ValueError("Financial history predates report")
     monthly_path = external_dir / "monthly_macro_and_risk.csv"
     daily_path = external_dir / "daily_fx_and_fsi.csv"
 
@@ -167,7 +182,8 @@ def build_training_matrix(
 
     for ticker, group in df.groupby("ticker", sort=False):
         g_rows = group.sort_values(["year", "quarter"]).to_dict(orient="records")
-        for i, row in enumerate(g_rows):
+        prior = {}
+        for row in g_rows:
             yr, q_num = int(row["year"]), int(row["quarter"])
             sub_sec = str(row.get("C01_kap_sub_sector") or "")
             sec_grp = str(row.get("sector_group") or "")
@@ -182,27 +198,14 @@ def build_training_matrix(
                 mt = macro_traj_cache[(yr, q_num, h)]
                 t0_ts = pd.Timestamp(f"{mt['t0_date']} 23:59:59")
                 rep_dt = row["report_available_at_dt"]
-                already_pub = bool(pd.notna(rep_dt) and rep_dt <= t0_ts)
-
-                # Search historical reports k in {1, 2, 3, 4} strictly available at t0_ts
-                last_row = None
-                last_lag = None
-                for k in (1, 2, 3, 4):
-                    if i - k >= 0:
-                        cand = g_rows[i - k]
-                        cand_avail = cand["available_at_dt"]
-                        if pd.notna(cand_avail) and cand_avail <= t0_ts:
-                            last_row = cand
-                            last_lag = k
-                            break
-
-                lag2_row = None
-                if i - 2 >= 0 and pd.notna(g_rows[i - 2]["available_at_dt"]) and g_rows[i - 2]["available_at_dt"] <= t0_ts:
-                    lag2_row = g_rows[i - 2]
-
-                lag4_row = None
-                if i - 4 >= 0 and pd.notna(g_rows[i - 4]["available_at_dt"]) and g_rows[i - 4]["available_at_dt"] <= t0_ts:
-                    lag4_row = g_rows[i - 4]
+                early = row["early_dt"]
+                already_pub = any(pd.notna(dt) and dt <= t0_ts for dt in (early, rep_dt))
+                history = {pid: cand for pid,cand in prior.items()
+                           if pd.notna(cand["available_at_dt"]) and cand["available_at_dt"] <= t0_ts}
+                pid = row["period_id"]
+                last_row = history[max(history)] if history else None
+                last_lag = pid - max(history) if history else None
+                lag2_row, lag4_row = history.get(pid-2), history.get(pid-4)
 
                 rec: dict[str, Any] = {
                     "ticker": ticker,
@@ -220,7 +223,9 @@ def build_training_matrix(
                     "report_available_at": row["report_available_at"],
                     "target_available_at": row["available_at"],
                     "already_published_at_t0": already_pub,
-                    "eligible_for_nowcast": not already_pub,
+                    "eligible_for_nowcast": pd.notna(rep_dt) and not already_pub,
+                    "earliest_known_publication_at": row["earliest_known_publication_at"],
+                    "cpi_policy": "latest_vintage_month_end_estimate",
                     "qa_flags": row.get("qa_flags", ""),
                     "last_known_period": last_row["observation_period"] if last_row else "",
                     "last_known_lag_quarters": last_lag,
@@ -321,7 +326,10 @@ def build_training_matrix(
                 rec["target_T11_toplam_varliklar"] = row["T11_toplam_varliklar"]
                 rec["target_T14_toplam_ozkaynaklar"] = row["T14_toplam_ozkaynaklar"]
 
+                pit_features(rec, history, row, t0_ts, levels)
                 out_records.append(rec)
+            if row["presentation_currency"] == "TRY" and row["accounting_regime"] != "unknown":
+                prior[row["period_id"]] = row
 
     matrix = pd.DataFrame(out_records)
     matrix.replace([np.inf, -np.inf], np.nan, inplace=True)
@@ -331,10 +339,18 @@ def build_training_matrix(
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build point-in-time multi-horizon nowcasting training matrix.")
     ap.add_argument("--output", type=Path, default=DEFAULT_MATRIX_CSV, help="Output CSV path.")
+    ap.add_argument("--canonical",type=Path,default=OUTPUT_CSV)
     args = ap.parse_args()
     print("P0-C point-in-time nowcasting egitim matrisi olusturuluyor...", flush=True)
-    matrix = build_training_matrix()
+    if args.canonical != OUTPUT_CSV and args.output == DEFAULT_MATRIX_CSV:
+        ap.error("Use a distinct --output for custom source data")
+    matrix = build_training_matrix(args.canonical)
     atomic_text(args.output, "\ufeff" + matrix.to_csv(index=False))
+    save_json(args.output.with_suffix(".manifest.json"), {
+        "matrix":sha256(args.output),"canonical":sha256(args.canonical),
+        "builder":sha256(Path(__file__)), "inflation":sha256(Path(__file__).with_name("inflation_adjustments.py")),
+        "external":{f:sha256(EXTERNAL_DIR/f) for f in ("cpi_levels.csv","monthly_macro_and_risk.csv","daily_fx_and_fsi.csv")},
+        "fully_point_in_time_verified":False})
     pub_120 = int(matrix.loc[matrix["horizon_days"] == 120, "already_published_at_t0"].sum())
     print(
         f"Kaydedildi: {args.output} ({len(matrix)} satir, {len(matrix.columns)} sutun). "

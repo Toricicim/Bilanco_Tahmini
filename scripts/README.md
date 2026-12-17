@@ -1,5 +1,7 @@
 # Veri çekme, ayrıştırma ve denetim
 
+[TMS 29, ağ tanısı ve 2010–2026 pilotunun çalıştırılması](../docs/model_oncesi/TMS29.md). İndirme girişi `scripts/download_data.py`. KAP betiğinin varsayılan aralığı 2021Q1–2026Q3.
+
 Kanonik çıktı **`data/bist_bilanco_tahmini_2010_2020.csv`** dosyasıdır. Depo kökünde ikinci CSV üretilmez. Mevcut kapsam 30 şirket × 44 çeyrek (2010–2020); bu tablo hazır bir girdi/hedef eğitim matrisi değildir.
 
 ## Ortam ve mevcut dosyalardan üretim

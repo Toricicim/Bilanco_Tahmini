@@ -1,0 +1,716 @@
+[
+  {
+    "ticker": "LOGO",
+    "period": "2013Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 3363204.0,
+    "difference": 3311664.0
+  },
+  {
+    "ticker": "NETAS",
+    "period": "2011Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 6240769.0,
+    "difference": 6240168.0
+  },
+  {
+    "ticker": "NETAS",
+    "period": "2013Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -5430274.0,
+    "difference": -4954741.0
+  },
+  {
+    "ticker": "ALCTL",
+    "period": "2013Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 14188363.0,
+    "difference": 14262260.0
+  },
+  {
+    "ticker": "KAREL",
+    "period": "2010Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 24370342.0,
+    "difference": null
+  },
+  {
+    "ticker": "KAREL",
+    "period": "2010Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 2663139.0,
+    "difference": null
+  },
+  {
+    "ticker": "KAREL",
+    "period": "2011Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 36215720.0,
+    "difference": null
+  },
+  {
+    "ticker": "KAREL",
+    "period": "2011Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 3301944.0,
+    "difference": null
+  },
+  {
+    "ticker": "KAREL",
+    "period": "2020Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 258250282.0,
+    "difference": 251267250.0
+  },
+  {
+    "ticker": "AYGAZ",
+    "period": "2010Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 1069917000.0,
+    "difference": 1063461000.0
+  },
+  {
+    "ticker": "AKSEN",
+    "period": "2013Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -75321888.0,
+    "difference": -75470424.0
+  },
+  {
+    "ticker": "AKSEN",
+    "period": "2016Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 659827622.0,
+    "difference": 576135420.0
+  },
+  {
+    "ticker": "ZOREN",
+    "period": "2010Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 133548000.0,
+    "difference": 81907000.0
+  },
+  {
+    "ticker": "ZOREN",
+    "period": "2010Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 42302000.0,
+    "difference": 27747000.0
+  },
+  {
+    "ticker": "ZOREN",
+    "period": "2015Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -174152000.0,
+    "difference": -170938000.0
+  },
+  {
+    "ticker": "ZOREN",
+    "period": "2016Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 512841000.0,
+    "difference": 311041000.0
+  },
+  {
+    "ticker": "ZOREN",
+    "period": "2016Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -381654000.0,
+    "difference": -66859000.0
+  },
+  {
+    "ticker": "ZOREN",
+    "period": "2017Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 1140104000.0,
+    "difference": 1125049000.0
+  },
+  {
+    "ticker": "ZOREN",
+    "period": "2018Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 1408506000.0,
+    "difference": 1836173000.0
+  },
+  {
+    "ticker": "ZOREN",
+    "period": "2018Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 30684000.0,
+    "difference": 41933000.0
+  },
+  {
+    "ticker": "AKENR",
+    "period": "2010Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -21769522.0,
+    "difference": -26438073.0
+  },
+  {
+    "ticker": "THYAO",
+    "period": "2011Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -220586184.0,
+    "difference": -211320388.0
+  },
+  {
+    "ticker": "THYAO",
+    "period": "2013Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 5687961817.0,
+    "difference": 5653391197.0
+  },
+  {
+    "ticker": "CLEBI",
+    "period": "2013Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 237461398.0,
+    "difference": 130395698.0
+  },
+  {
+    "ticker": "CLEBI",
+    "period": "2013Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 9351889.0,
+    "difference": -800359.0
+  },
+  {
+    "ticker": "CLEBI",
+    "period": "2013Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 398826592.0,
+    "difference": 161587943.0
+  },
+  {
+    "ticker": "CLEBI",
+    "period": "2013Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 32171845.0,
+    "difference": 19518113.0
+  },
+  {
+    "ticker": "CLEBI",
+    "period": "2018Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 318904243.0,
+    "difference": 318014131.0
+  },
+  {
+    "ticker": "RYSAS",
+    "period": "2010Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 49887199.0,
+    "difference": 50188099.0
+  },
+  {
+    "ticker": "RYSAS",
+    "period": "2011Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -3372692.0,
+    "difference": -3372696.0
+  },
+  {
+    "ticker": "RYSAS",
+    "period": "2012Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 4975553.0,
+    "difference": 3666119.0
+  },
+  {
+    "ticker": "GSDDE",
+    "period": "2010Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 405000.0,
+    "difference": -659238.0
+  },
+  {
+    "ticker": "GSDDE",
+    "period": "2013Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 4494000.0,
+    "difference": null
+  },
+  {
+    "ticker": "GSDDE",
+    "period": "2013Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -2064000.0,
+    "difference": null
+  },
+  {
+    "ticker": "GSDDE",
+    "period": "2013Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 3131000.0,
+    "difference": -1192000.0
+  },
+  {
+    "ticker": "GSDDE",
+    "period": "2015Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 7416000.0,
+    "difference": 7423000.0
+  },
+  {
+    "ticker": "GSDDE",
+    "period": "2015Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 8752000.0,
+    "difference": 8729000.0
+  },
+  {
+    "ticker": "GSDDE",
+    "period": "2016Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 6778000.0,
+    "difference": 6721000.0
+  },
+  {
+    "ticker": "TAVHL",
+    "period": "2019Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 1545233000.0,
+    "difference": 534582000.0
+  },
+  {
+    "ticker": "TAVHL",
+    "period": "2019Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 471397000.0,
+    "difference": 258913000.0
+  },
+  {
+    "ticker": "FROTO",
+    "period": "2013Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 80628420.0,
+    "difference": 87014021.0
+  },
+  {
+    "ticker": "TOASO",
+    "period": "2013Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 109199000.0,
+    "difference": 111486000.0
+  },
+  {
+    "ticker": "TTRAK",
+    "period": "2012Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 50126019.0,
+    "difference": 50127019.0
+  },
+  {
+    "ticker": "OTKAR",
+    "period": "2010Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 10095308.0,
+    "difference": 10014015.0
+  },
+  {
+    "ticker": "OTKAR",
+    "period": "2011Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 2349791.0,
+    "difference": 3979540.0
+  },
+  {
+    "ticker": "MGROS",
+    "period": "2011Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 1368876000.0,
+    "difference": 1064549000.0
+  },
+  {
+    "ticker": "MGROS",
+    "period": "2011Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -198602000.0,
+    "difference": -192613000.0
+  },
+  {
+    "ticker": "MGROS",
+    "period": "2015Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -341659000.0,
+    "difference": -344555000.0
+  },
+  {
+    "ticker": "ULKER",
+    "period": "2010Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 12880238.0,
+    "difference": 12860238.0
+  },
+  {
+    "ticker": "ULKER",
+    "period": "2016Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 974247899.0,
+    "difference": 1043652112.0
+  },
+  {
+    "ticker": "ULKER",
+    "period": "2016Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 97196439.0,
+    "difference": 105576167.0
+  },
+  {
+    "ticker": "ULKER",
+    "period": "2018Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 1329525000.0,
+    "difference": 1352774000.0
+  },
+  {
+    "ticker": "ULKER",
+    "period": "2018Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 261675000.0,
+    "difference": 268431000.0
+  },
+  {
+    "ticker": "ULKER",
+    "period": "2018Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 257879000.0,
+    "difference": 231611000.0
+  },
+  {
+    "ticker": "CCOLA",
+    "period": "2011Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 65445000.0,
+    "difference": 71329000.0
+  },
+  {
+    "ticker": "AEFES",
+    "period": "2011Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 91311000.0,
+    "difference": 94268000.0
+  },
+  {
+    "ticker": "KRDMD",
+    "period": "2018Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 163031292.0,
+    "difference": 203872397.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2010Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 240991803.0,
+    "difference": 242956880.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2010Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -2006169.0,
+    "difference": -2014133.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2010Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 239031594.0,
+    "difference": 238393751.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2010Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -11424023.0,
+    "difference": -11419942.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2011Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 328239383.0,
+    "difference": 327132126.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2011Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 17054433.0,
+    "difference": 16966460.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2011Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 298716865.0,
+    "difference": 319696861.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2011Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 5643470.0,
+    "difference": 7003453.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2012Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 368998244.0,
+    "difference": 369827649.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2012Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 15007288.0,
+    "difference": 15052843.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2012Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 320448357.0,
+    "difference": 320613567.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2012Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 1362133.0,
+    "difference": 1370036.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2013Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 250207967.0,
+    "difference": 254561746.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2013Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 3334036.0,
+    "difference": 3393876.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2013Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 344505550.0,
+    "difference": 359418598.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2013Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 28862130.0,
+    "difference": 29064093.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2014Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 386802149.0,
+    "difference": 379251991.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2014Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 18201566.0,
+    "difference": 18382948.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2014Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 398651322.0,
+    "difference": 398359026.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2014Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 10916101.0,
+    "difference": 10911688.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2015Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 487596775.0,
+    "difference": 503699595.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2015Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 20997954.0,
+    "difference": 20541502.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2015Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 490264410.0,
+    "difference": 522875700.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2015Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 26762406.0,
+    "difference": 27119244.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2016Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 506725638.0,
+    "difference": 502353786.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2016Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 50153825.0,
+    "difference": 50004327.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2016Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 426797587.0,
+    "difference": 431326932.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2016Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 21741465.0,
+    "difference": 22043697.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2017Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 779301825.0,
+    "difference": 769972332.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2017Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 101696680.0,
+    "difference": 101434578.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2017Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 713346592.0,
+    "difference": 698660888.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2017Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 66087518.0,
+    "difference": 64763480.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2018Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 911593383.0,
+    "difference": 963677952.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2018Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 61221868.0,
+    "difference": 62101255.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2018Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 1239837605.0,
+    "difference": 1452780578.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2018Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 81691409.0,
+    "difference": 91092371.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2019Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 1127308081.0,
+    "difference": 1182122719.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2019Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": 69579250.0,
+    "difference": 70228270.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2019Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 1014415418.0,
+    "difference": 1021013134.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2019Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -35637229.0,
+    "difference": -35399962.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2020Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 611658499.0,
+    "difference": 680905869.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2020Q2",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -39586753.0,
+    "difference": -38571429.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2020Q3",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 763256095.0,
+    "difference": 835201600.0
+  },
+  {
+    "ticker": "BRSAN",
+    "period": "2020Q3",
+    "field": "T07_donem_net_kari_ceyrek",
+    "reported": -78124062.0,
+    "difference": -78977984.0
+  },
+  {
+    "ticker": "SARKY",
+    "period": "2012Q2",
+    "field": "T01_hasilat_ceyrek",
+    "reported": 661659905.0,
+    "difference": 661865916.0
+  }
+]

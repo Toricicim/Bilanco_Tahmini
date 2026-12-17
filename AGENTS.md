@@ -1,6 +1,6 @@
 # AI ve geliştirici çalışma rehberi
 
-Bu rehber bütün depo için geçerlidir. Son durum özeti **20 Kasım 2026** tarihlidir. Güncel kullanıcı talebi bu rehberdeki önerilerden önceliklidir. Önce mevcut işi ve değişiklikleri incele; yapılmış çalışmayı yeniden başlatma.
+Bu rehber bütün depo için geçerlidir. Son durum özeti **17 Aralık 2026** tarihlidir. Güncel kullanıcı talebi bu rehberdeki önerilerden önceliklidir. Önce mevcut işi ve değişiklikleri incele; yapılmış çalışmayı yeniden başlatma.
 
 ## 1. Her işe başlarken ve her committe
 
@@ -46,16 +46,16 @@ Eski 7 Kasım denetimleri ve arkadaşın `cd10910` sürümündeki demo raporu **
 
 Bu tablo bir durum fotoğrafıdır; sayıları gelecekte zorla eşitlemek için test yazma. Veri değiştiğinde güncel manifest, kalite özeti ve denetim çıktısından yeniden kontrol et.
 
-| Konu | 20 Kasım 2026 durumu |
+| Konu | 17 Aralık 2026 durumu |
 |---|---|
 | Kanonik gözlem tablosu | **30 şirket × 44 çeyrek = 1.320 satır**, 2010Q1–2020Q4 |
-| Sütun | **157**; kimlik, kaynak/zaman metadatası, finansallar (`F15`/`F16`/`F18` dahil), `GPRC_TUR`/`GPRD`, çeyrek içi günlük yörüngeler ve türevler dahil (`0` Dipnot kapağı bağlantısı) |
-| Çoklu ufuklu eğitim matrisi | `data/training_matrix_pit_2010_2020.csv`: **5.280 satır × 116 sütun** ($t_0 \in \{+30\text{g}, +60\text{g}, +90\text{g}, +120\text{g}\}$, erken ay makro tamponu, `available_at <= t0` ve `already_published_at_t0` maskeli) |
+| Sütun | **169**; kimlik, kaynak/zaman metadatası, finansallar (`F15`/`F16`/`F18` dahil), `GPRC_TUR`/`GPRD`, çeyrek içi günlük yörüngeler ve türevler dahil (`0` Dipnot kapağı bağlantısı) |
+| Çoklu ufuklu eğitim matrisi | `data/training_matrix_pit_2010_2020.csv`: **5.280 satır × 140 sütun** ($t_0 \in \{+30\text{g}, +60\text{g}, +90\text{g}, +120\text{g}\}$, erken ay makro tamponu, `available_at <= t0` ve `already_published_at_t0` maskeli) |
 | Şirket kapsamı | Altı gruptan beşer şirket; tüm BIST ve bütün raporlama şemaları değil |
-| Öncelikli dört hedef | Hasılat, dönem net kârı, toplam varlık ve toplam özkaynak; mevcut tabloda boşluk yok |
-| Kod kontrolü | **35 regresyon testi geçti** (`unittest discover -s tests -v`) |
+| Öncelikli dört hedef | Hasılat, dönem net kârı, toplam varlık ve toplam özkaynak; T01 ve T07 için ikişer tek çeyrek tutarı kapsam nedeniyle boş, T11 ve T14 tam |
+| Kod kontrolü | **48 regresyon testi geçti** (`unittest discover -s tests -v`) |
 | Üretim denetimi | `errors=[]`, **çıkış 2**: kaynak/kapsam/yayın sürümü incelemesi sürüyor |
-| Kaynak/kapsam bayrağı | **117 şirket–dönem kaydı**; birim istisnaları (`manual_unit_override`), `THYAO 2013Q4` ham Ar-Ge satır kayması (`raw_source_row_shift_ar_ge`), `GSDDE 2010–2011` şema bayrağı ve uzlaşma bayrakları dahil |
+| Kaynak/kapsam bayrağı | **183 şirket–dönem kaydı**; birim istisnaları (`manual_unit_override`), `THYAO 2013Q4` ham Ar-Ge satır kayması (`raw_source_row_shift_ar_ge`), `GSDDE 2010–2011` şema bayrağı ve uzlaşma bayrakları dahil |
 | Eksiklik denetimi | `data/quality/missing_audit_with_links.csv`: 4.095 kayıtta **0** istemsiz parser kaçağı (kalan 1 `LIKELY_PARSER_MISS` bilinçli temizlenen `THYAO 2013Q4` Ar-Ge satırı; tablo türüne göre doğrudan KAP linkli) |
 | Brüt kâr taraması | 1 TL eşiğinde **1 olağan kaynak farkı (`ALCTL 2010Q3`)**, **75 karma faaliyet kapsamı** incelemesi (`TUPRS 2010Q1–2012Q4` hizmet gelirleri ve `RYSAS 2011Q1` işaret farkı çözüldü) |
 | Tarihsel kullanılabilirlik | `fully_point_in_time_verified=false` |
@@ -67,8 +67,11 @@ Son veri hattı düzeltmesi `b02bee9`, önceki yerel belgelerin korunması `8edb
 
 ## 5. Dosya ve kod haritası
 
+- [TMS 29 ve 2010–2026 pilotu](docs/model_oncesi/TMS29.md) ayrı dizinde üretilir. Pilotun kapsamını kendi kalite özetinden oku. Yukarıdaki tablo yalnız 2010–2020 sürümüne aittir. Karşılaştırmalı hücreleri geçmişe yazma. Eğitimde hedef başına `eligible_T*` maskesi zorunludur.
+- `scripts/download_data.py` KAP, bildirim takvimi ve harici girdileri alır. `scripts/inflation_adjustments.py` fiyat düzeyini, uyumu ve dönüşümleri tanımlar. `scripts/compare_tms29.py` yayımlanmış karşılaştırmaları ayrı test eder.
+
 - **Tek kanonik CSV:** `data/bist_bilanco_tahmini_2010_2020.csv`. Kök dizindeki eski kopya kaldırıldı; tekrar oluşturma.
-- **Çoklu ufuklu eğitim matrisi:** `data/training_matrix_pit_2010_2020.csv`; `scripts/build_training_matrix.py` tarafından $t_0 \in \{+30\text{g}, +60\text{g}, +90\text{g}, +120\text{g}\}$ kesimleriyle sızıntısız üretilir.
+- **Çoklu ufuklu eğitim matrisi:** `data/training_matrix_pit_2010_2020.csv`; `scripts/build_training_matrix.py` tarafından $t_0 \in \{+30\text{g}, +60\text{g}, +90\text{g}, +120\text{g}\}$ kesimleriyle üretilir. Tarihsel sürüm denetimi açıktır.
 - **Ham finansallar:** `data/kap_raw_xls/`; eski BIFF XLS ve HTML içerikli XLS biçimleri var. Bazı BIFF hücrelerinde bütün satır CSV metni olarak tutuluyor.
 - **KAP arşivleri/kataloğu:** `data/kap_zips/`, `data/kap_fr_catalog_2010_2020.json`.
 - **Dış veri önbelleği:** `data/external/`; aylık makro/risk ve günlük FX/FSI/GPRD tabloları ile özgün indirmeler.
@@ -118,7 +121,7 @@ Belge değişikliğinde ilgili bağlantıları ve gerçeklerle uyumu kontrol et;
 
 ### Finansal anlam, birim ve kapsam
 
-- Akış kalemlerini YTD ve tek çeyrek olarak ayır; bilanço kalemleri dönem sonu stok değeridir. Q4 sözleşmesi yıllık YTD − dokuz aylık YTD'dir. Ara dönem raporunda sağlanan üç aylık değer, gerçek sıfır dahil, korunur.
+- Akış kalemlerini YTD ve tek çeyrek olarak ayır; bilanço kalemleri dönem sonu stok değeridir. Q4 için tarihleri doğrulanmış doğrudan üç aylık tutarı koru. Fark yalnız karşılaştırılabilir ardışık dönemlerde, TMS 29 için önceki YTD yeni satın alma gücüne taşındıktan sonra alınır. Geçişte güvenilir Q4 yoksa yıllık tutarı sakla ve çeyreği boş bırak. Ara dönem raporunda sağlanan üç aylık değer, gerçek sıfır dahil, korunur.
 - TL / bin TL / milyon TL, para birimi, konsolidasyon ve dönem aynı temelde olmalı. Yeni dönemlere genişlerken enflasyon muhasebesi ve karşılaştırmalı yeniden düzenlemeleri ayrıca ele al.
 - Kaynak satırı, özgün tutar, çarpan, dosya/hash, dönüşüm yöntemi ve düzeltme kanıtını koru. Ham dosyayı CSV ile aynı sonucu versin diye değiştirme.
 - Hasılat/satış maliyeti ile genel brüt kâr farklı faaliyet kapsamlarından geliyorsa standart marj üretme. Finansal faaliyet alt toplamı içeren TOASO/GSDDE gibi biçimleri sıradan tabloya zorla uydurma.
@@ -187,7 +190,7 @@ Yeni doğrulama/düzeltmede kaynak raporu, ilgili satır/hücreyi, birim ve dön
 
 ### P0-C — Sözlük eşlemesi ve eğitim matrisi
 
-- Kanonik özellik kaydı [degiskenler.json](docs/model_oncesi/degiskenler.json): **51 girdi ailesi = 26 P0 + 19 P1 + 6 P2**; ayrıca **17 hedef**. Aile sayısı model sütun sayısı değildir; bütün adayları kullanmak zorunlu değildir.
+- Kanonik özellik kaydı [degiskenler.json](docs/model_oncesi/degiskenler.json): **56 girdi ailesi = 31 P0 + 19 P1 + 6 P2**; ayrıca **17 hedef**. Aile sayısı model sütun sayısı değildir; bütün adayları kullanmak zorunlu değildir.
 - Sözlükteki değişkenlerin CSV ve modelde kullanım/eksik/ekstra durumu [DEGISKEN_DURUMU_VE_EKSIKLER.md](docs/model_oncesi/DEGISKEN_DURUMU_VE_EKSIKLER.md) dosyasında tutulur.
 - CSV öneklerini sözlük ID'si sanma. Sözlük F01 “şirket ölçeği”, CSV F01 büyüme; sözlük F07 “vergi”, CSV F07 finansman geliridir. Açık kolon/tanım/birim/dönem eşlemesi gerekli.
 - Yeni bir değişken/sütun eklendiğinde, çıkarıldığında, adı değiştiğinde veya model deneyine dahil edildiğinde önce [degiskenler.json](docs/model_oncesi/degiskenler.json) kaydını güncelle, sonra `scripts/render_feature_list.py` ile [DEGISKEN_LISTESI.md](docs/model_oncesi/DEGISKEN_LISTESI.md) dosyasını üret (üretilmiş listeyi elle değiştirme) ve ardından [DEGISKEN_DURUMU_VE_EKSIKLER.md](docs/model_oncesi/DEGISKEN_DURUMU_VE_EKSIKLER.md) dosyasındaki kullanım/eksik/ekstra tablolarını güncelle. CSV'de kolon bulunması `data_status=verified` veya model katkısı kanıtı değildir.

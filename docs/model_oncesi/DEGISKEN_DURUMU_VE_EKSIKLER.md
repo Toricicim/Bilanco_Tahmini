@@ -1,20 +1,60 @@
 # Değişken Eşleme, Kullanım ve Kapsam Durumu
 
-Bu belge, yetkili değişken sözlüğü olan [degiskenler.json](degiskenler.json) ([DEGISKEN_LISTESI.md](DEGISKEN_LISTESI.md)) içindeki **17 hedef** ve **51 girdi ailesi (26 P0, 19 P1, 6 P2)** ile kanonik veri tablomuz [data/bist_bilanco_tahmini_2010_2020.csv](../../data/bist_bilanco_tahmini_2010_2020.csv) (**1.320 satır × 157 sütun**) ve çoklu ufuklu (point-in-time nowcasting) eğitim matrisimiz [data/training_matrix_pit_2010_2020.csv](../../data/training_matrix_pit_2010_2020.csv) (**5.280 satır × 116 sütun**) arasındaki birebir eşlemeyi, eksik olan değişkenleri ve sözlük dışında eklenen yardımcı/metadata sütunlarını tutar.
+Bu belge, yetkili değişken sözlüğü olan [degiskenler.json](degiskenler.json) ([DEGISKEN_LISTESI.md](DEGISKEN_LISTESI.md)) içindeki **17 hedef** ve **56 girdi ailesi (31 P0, 19 P1, 6 P2)** ile kanonik veri tablomuz [data/bist_bilanco_tahmini_2010_2020.csv](../../data/bist_bilanco_tahmini_2010_2020.csv) (**1.320 satır × 169 sütun**) ve çoklu ufuklu (point-in-time nowcasting) eğitim matrisimiz [data/training_matrix_pit_2010_2020.csv](../../data/training_matrix_pit_2010_2020.csv) (**5.280 satır × 140 sütun**) arasındaki birebir eşlemeyi, eksik olan değişkenleri ve sözlük dışında eklenen yardımcı/metadata sütunlarını tutar.
 
 > **Kural:** Yeni bir değişken/sütun CSV'ye eklendiğinde, çıkarıldığında, adı değiştiğinde veya model eğitim matrisine dahil edildiğinde [degiskenler.json](degiskenler.json), [DEGISKEN_LISTESI.md](DEGISKEN_LISTESI.md) (`scripts/render_feature_list.py`) ile birlikte **bu dosya da güncellenmelidir**.
 
 ---
 
+## 17 Aralık 2026 güncellemesi
+
+[Uygulama, kanıt ve genişletme planı](TMS29.md). Önceki tablolardaki tekil boşluk sayıları ve eski model sütunu örnekleri tarihsel referanstır. Güncel sayılar `data/quality/summary.json` içinde, kesin sütun adları CSV başlığında bulunur.
+
+| Aile | Kaynak | Eğitimde kullanım |
+|---|---|---|
+| I01 | accounting_regime, price_level_date, presentation_currency, functional_currency | Yalnız geçmişten last_known_tms29 |
+| I02 | external/cpi_levels.csv içindeki ym, index_level, base_year, published_at | Kesimde bilinen endeks üzerinden dönüşüm |
+| I03 | T01 ve T11 | log_real_assets, log_real_revenue, real_revenue_growth_qoq/yoy, last_known_scale_age_days |
+| I04 | net_monetary_gain_loss ve cash_inflation_effect akışları, YTD ve çeyrek | last_known_monetary_gain_assets |
+| I05 | Stok, nakit, alacak ve borçlar | inventory_to_assets, monetary_exposure_proxy, inflation_x_inventory, inflation_x_monetary_exposure |
+
+Dört yeni destek alanı `vintage_id`, `basis_available_at`, `T01_quarter_method`, `T07_quarter_method`. Matrisin `scaled_T*`, `eligible_T*`, `target_*` alanları hedef ve maske içindir. `last_known_scale`, `scale_period`, `history_available_at` ve `cpi_policy` ölçek ve zaman denetimi sağlar.
+
+### Modele verilecek adaylar
+
+| Değişken veya grup | Nasıl hesaplanır | Hangi soruya yanıt verir? |
+|---|---|---|
+| `last_known_scale`, `scale_period`, `last_known_scale_age_days` | t0 anında yayımlanmış son pozitif aktif, ait olduğu dönem ve dönem sonundan beri geçen gün | Ölçek nedir, ne kadar güncel? Dönem kimliği denetim içindir. |
+| `log_real_assets`, `log_real_revenue` | Pozitif geçmiş tutarın 2003 fiyatlarındaki doğal logu. Nominal satış üç aya eşit bölünür. TMS 29 satışı için rapor sonu endeksi kullanılır. | Benzer marjlara sahip iki şirketin büyüklük farkı nedir? |
+| `last_known_net_kar_marji`, `last_known_nakit_aktif_orani`, `last_known_finansal_borc_aktif_orani`, `last_known_ozkaynak_aktif_orani` | Önceki yayımlanmış çeyrekte kâr/satış ve ilgili stok/aktif payları | Finansal yapı ve kârlılık nasıl? Sıfır payda geçersizdir. |
+| `real_revenue_growth_qoq`, `real_revenue_growth_yoy` | Son bilinen satışın aynı temeldeki 1 ve 4 takvim çeyreği önceki pozitif reel satışa oranı eksi bir | Reel satış hacmi hangi yönde değişiyor? Rejim geçişindeki oran boş kalır. |
+| `last_known_tms29` | Son bilinen rapor TMS 29 ise 1, nominal ise 0, çevrim veya kanıt eksikse boş | Finansal tutar hangi esasla sunuldu? Hedef dönemin rejimini kullanma. |
+| `last_known_monetary_gain_assets` | Bilinen son TMS 29 çeyreğinin net parasal sonucu / aktif | Dönem kârının parasal sonuçla ilişkisi nedir? Nakit enflasyon etkisi ayrı tutulur. |
+| `inventory_to_assets`, `monetary_exposure_proxy` | Stok / aktif ve (nakit + ticari alacak − finansal borç − ticari borç) / aktif | Enflasyona duyarlı kalemlerin ağırlığı nedir? Eksik bileşen sıfır sayılmaz. |
+| `inflation_x_inventory`, `inflation_x_monetary_exposure` | İlgili geçmiş pay × kesimde bilinen yıllık TÜFE yüzdesi / 100 | Aynı makro ortam farklı bilanço yapılarını nasıl etkiliyor? |
+
+### Hedefler ve sonraki deneyler
+
+| Hedef | Öğrenilecek değer | TL karşılığı | Ek deney |
+|---|---|---|---|
+| T01 çeyrek hasılat | `scaled_T01 = y/S` | z × S | Mevsimsel değişim ve reel büyüme. Gelecek TÜFE bilinmiyorsa yalnız önceden tanımlı senaryoyla TL karşılığı. |
+| T07 çeyrek net kâr | `scaled_T07 = y/S` | z × S | İşaret koruyan asinh ve aktif başına mevsimsel fark. Sıfıra yakın kârda yüzde büyüme kullanılmaz. |
+| T11 dönem sonu varlık | `scaled_T11 = ln(y/S)` | exp(z) × S | Ölçekli doğrusal hedef, log tahminin geri dönüş yanlılığını eğitim döneminde inceleme. |
+| T14 dönem sonu özkaynak | `scaled_T14 = y/S` | z × S | Son bilinen özkaynağa göre fark / S. Negatif özkaynak saklanır. |
+
+S son bilinen pozitif aktiftir. `eligible_for_nowcast` tek başına yeterli değildir. Her hedefte ilgili `eligible_T01`, `eligible_T07`, `eligible_T11` veya `eligible_T14` de doğru olmalıdır. `target_available_at` eğitim kesiminden sonra olamaz. Bu şart eğitimin etiketleri içindir. Testte gerçek hedef sonradan açılır.
+
+E6–E7 için ortak satırlarda son değer, geçen yıl, ham TL Ridge, oran Ridge ve birleşik Ridge betiğe eklendi. Sığ orman isteğe bağlıdır. E8–E9, asinh, rejime göre ağırlık, ayrı modeller ve ek hedef dönüşümleri henüz deney adayıdır. Aday seçimi değişkenin başarı sağladığını göstermez. [Pilot hedef sayıları](../../data/pilot/quality/eligible_counts.csv) ve [rejim inceleme sırası](../../data/pilot/quality/basis_review.csv) her üretimde yenilenir.
+
 ## 1. Yönetici Özeti (Sayısal Dağılım)
 
 | Kategori | Sözlükteki Toplam | CSV / Eğitim Matrisinde Karşılığı Olan (Mevcut) | Henüz Olmayan (Eksik) | Açıklama |
 |---|---|---|---|---|
-| **Hedefler (`T01`–`T17`)** | **17** | **17 / 17** (Hem YTD hem çeyrek akış/bakiye) | **0** | İlk aşamada öncelikli 4 hedef (`T01`, `T07`, `T11`, `T14`) %100 doludur (`0` eksik). |
-| **P0 Girdi Aileleri** | **26** | **26 / 26** (`M03` bankalararası faiz vekiliyle; `M01`/`M02`/`R01`/`R03` günlük yörüngeleri dahil) | **0** | 26 P0 ailesinin tamamının CSV'de ve sızıntısız eğitim matrisinde karşılık sütun(lar)ı mevcuttur. |
+| **Hedefler (`T01`–`T17`)** | **17** | **17 / 17** (Hem YTD hem çeyrek akış/bakiye) | **0** | T01 ve T07 ikişer çeyrekte boş. T11 ve T14 tam. Etiket kullanılabilirliği ayrıca sınanır. |
+| **P0 Girdi Aileleri** | **31** | **31 / 31** (`M03` bankalararası faiz vekiliyle; `M01`/`M02`/`R01`/`R03` günlük yörüngeleri dahil) | **0** | I02 ayrı bir seridir. Alan bulunması doğrulandığı anlamına gelmez. |
 | **P1 Girdi Aileleri** | **19** | **5 / 19** (`R04`, `F15`, `F16`, `F18` CSV'de; `X04` alt sektör vekili eğitim matrisinde) | **14** | Mevcut `.xls` raporlarından `F15`, `F16`, `F18` ve `X04` çıkarılmıştır; kalan 14 aile PDF dipnotu veya dış emtia/sektör serisi gerektirir. |
 | **P2 Girdi Aileleri** | **6** | **0 / 6** | **6** | Borç vade/korunma detayı, müşteri/tedarik yoğunlaşması, sözleşme fiyatlama, olay bağlamı. |
-| **Sözlük Dışı / Ekstra Sütunlar** | — | **42 sütun** (kanonik CSV'de) | — | 27 kimlik/zaman/kalite metadatası + 15 ek finansal alt kalem (`vergi_oncesi_kar_zarar_*` dahil), türev ve HBK sütunu. |
+| **Sözlük Dışı / Ekstra Sütunlar** | — | **46 sütun** (kanonik CSV'de) | — | 31 kimlik/zaman/kalite metadatası + 15 ek finansal alt kalem (`vergi_oncesi_kar_zarar_*` dahil), türev ve HBK sütunu. |
 
 ---
 
@@ -38,13 +78,13 @@ CSV'deki bazı sütun adlarının başındaki `Fxx` önekleri, [degiskenler.json
 
 | Sözlük ID | Hedef Tanımı | Tür | CSV Hedef Sütunu | CSV YTD Sütunu | Boşluk (`NaN` / 1.320) | Kapsam ve Notlar |
 |---|---|---|---|---|---|---|
-| **T01** | Hasılat | Akış | `T01_hasilat_ceyrek` | `T01_hasilat_ytd` | `0 / 1320` | **Öncelikli 4 Hedeften 1'i** (Tam dolu; `TUPRS 2010Q1–2012Q4` hizmet gelirleri uzlaştırıldı) |
+| **T01** | Hasılat | Akış | `T01_hasilat_ceyrek` | `T01_hasilat_ytd` | `2 / 1320` | **Öncelikli 4 Hedeften 1'i** (Kapsam kontrolü uygulandı, `TUPRS 2010Q1–2012Q4` hizmet gelirleri uzlaştırıldı) |
 | **T02** | Satışların maliyeti | Akış | `T02_satislarin_maliyeti_ceyrek` | `T02_satislarin_maliyeti_ytd` | `1 / 1320` (YTD: `1`) | CSV'de hazır (`RYSAS 2011Q1` işaret istisnası brüt kârla doğrulandı) |
 | **T03** | Brüt kâr | Türetilmiş akış | `T03_brut_kar_ceyrek` | `T03_brut_kar_ytd` | `0 / 1320` | Tam dolu (75 karma kapsam ve 1 olağan kaynak farkı `ALCTL 2010Q3` bayrağına dikkat) |
 | **T04** | Esas faaliyet kârı | Akış | `T04_esas_faaliyet_kari_ceyrek` | `T04_esas_faaliyet_kari_ytd` | `1 / 1320` (YTD: `1`) | CSV'de hazır |
 | **T05** | Finansman gideri | Akış | `T05_finansman_gideri_ceyrek` | `T05_finansman_gideri_ytd` | `15 / 1320` (YTD: `10`) | CSV'de hazır |
 | **T06** | Vergi gideri/geliri | Akış | `T06_vergi_gideri_geliri_ceyrek` | `T06_vergi_gideri_geliri_ytd` | `10 / 1320` (YTD: `8`) | Vergi öncesi kâr/zarar (`vergi_oncesi_kar_zarar_*`) satırından ayrıldı; üst vergi satırı boş olduğunda dönem + ertelenmiş vergi alt kalemlerinden türetildi (`%99.4` dolu) |
-| **T07** | Dönem net kârı | Akış | `T07_donem_net_kari_ceyrek` | `T07_donem_net_kari_ytd` | `0 / 1320` | **Öncelikli 4 Hedeften 1'i** (Tam dolu; OCI bölüm geçiş koruması eklendi) |
+| **T07** | Dönem net kârı | Akış | `T07_donem_net_kari_ceyrek` | `T07_donem_net_kari_ytd` | `2 / 1320` | **Öncelikli 4 Hedeften 1'i** (Kapsam kontrolü uygulandı, OCI bölüm geçiş koruması eklendi) |
 | **T08** | Nakit ve nakit benzerleri | Bakiye | `T08_nakit_ve_nakit_benzerleri` | — | `0 / 1320` | Tam dolu |
 | **T09** | Ticari alacak | Bakiye | `T09_ticari_alacaklar` | — | `658 / 1320` | Uzun vadeli alacak çoğu raporda ayrı olmadığı için toplam `NaN`; kısa vadeli (`F10_kisa_...`, `12` eksik — boş üst başlıkların alt satırları kurtarıldı) ayrı korunuyor |
 | **T10** | Stok | Bakiye | `T10_stoklar` | — | `27 / 1320` | CSV'de hazır |
@@ -58,7 +98,7 @@ CSV'deki bazı sütun adlarının başındaki `Fxx` önekleri, [degiskenler.json
 
 ---
 
-## 4. Mevcut P0 Girdi Ailelerinin CSV Eşlemesi (26 / 26 Aile CSV'de ve Eğitim Matrisinde Mevcut)
+## 4. Mevcut P0 Girdi Ailelerinin CSV Eşlemesi (26 temel aile ve 5 yeni enflasyon ailesi)
 
 26 P0 ailesinin **tamamı** CSV'de ham veya türetilmiş sütun olarak mevcuttur. Model eğitim matrisinde ([data/training_matrix_pit_2010_2020.csv](../../data/training_matrix_pit_2010_2020.csv)) finansal ailelerin (`F01`–`F14`) hedef çeyrek (`q`) değerleri değil, `available_at <= t0` koşulunu sağlayan geçmiş (`q-1`, `q-4` vb.) değerleri kullanılır:
 
@@ -137,17 +177,17 @@ Hedef değişkenlerimiz (`T01`–`T17`) **3 ayda bir (çeyreklik)** açıklanır
    * Günlük `GPRD` (`data/external/data_gpr_daily_recent.xls`, $+7\text{ gün}$ haftalık yayın gecikmesiyle) ve aylık Türkiye GPR (`R01_GPRC_TUR`) veri hattına eklenmiştir.
    * Hafta sonu `ffill` kur değerlerinin volatiliteyi (`_q_std`) ve 90 günlük kur değişimini yapay olarak bozmaması için gerçek iş günü gözlemleri (`USDTRY_obs`, `EURTRY_obs`) ayrı korunmuş; her bilgi kesim anına ($t_0$) kadar bilinen **çeyrek içi ortalama (`_q_mean`)**, **kesim günü seviyesi (`_q_last`)**, **volatilite (`_q_std`)**, **zirve şok (`_q_max`)** ve **son 15 gün − önceki çeyrek içi günler ivmesi (`_last15d_diff`)** çıkarılmıştır.
 3. **Çoklu Bilgi Kesim Ufku (Nowcasting Horizons — [data/training_matrix_pit_2010_2020.csv](../../data/training_matrix_pit_2010_2020.csv)):**
-   * Her şirket–çeyrek için $t_0 \in \{+30\text{g}, +60\text{g}, +90\text{g (çeyrek sonu)}, +120\text{g (bilanço öncesi)}\}$ (`5.280 satır × 116 sütun`) üretilmiştir.
-   * $+120\text{g}$ ufkunda hedef bilançosu $t_0$ tarihinde zaten açıklanmış olan **189 şirket–dönem** `already_published_at_t0 = True` ile işaretlenmiştir (değerlendirmede maskelenir).
+   * Her şirket–çeyrek için $t_0 \in \{+30\text{g}, +60\text{g}, +90\text{g (çeyrek sonu)}, +120\text{g (bilanço öncesi)}\}$ (`5.280 satır × 140 sütun`) üretilmiştir.
+   * $+120\text{g}$ ufkunda hedef bilançosu $t_0$ tarihinde zaten açıklanmış olan **191 şirket–dönem** `already_published_at_t0 = True` ile işaretlenmiştir (değerlendirmede maskelenir).
    * Ay başındaki erken kesim tarihlerinde (`t0.day < 5` için TÜFE/ÜFE/GPR `m-2`, `t0.day < 15` için Sanayi Üretimi `m-3`) yayın günü sızıntısını önleyen ek gecikme uygulanır; 2010 yılı çeyreklik GPR/GPRC_TUR gecikmeleri 2008–2009 aylık verisinden doldurulur (`0` eksik).
 
 ---
 
-## 6. Sözlükte Ayrı Bir ID Olarak Yazılmamış Olup Kanonik CSV'ye Eklediğimiz Ekstra Sütunlar (42 Sütun)
+## 6. Sözlükte Ayrı Bir ID Olarak Yazılmamış Olup Kanonik CSV'ye Eklediğimiz Ekstra Sütunlar (46 Sütun)
 
-Kanonik CSV'deki **157 sütunun** **115 tanesi** doğrudan yukarıdaki `T01`–`T17` hedeflerine (YTD + çeyrek) ve sözlükteki `F* / M* / R* / C01 / X02 / X03` ailelerine karşılık gelir. Geriye kalan **42 sütun**, veri izlenebilirliği, zaman sızıntısı kontrolü ve finansal alt kırılımlar için **fazladan/destekleyici** olarak eklenmiştir:
+Kanonik CSV'deki **169 sütunun** **123 tanesi** doğrudan yukarıdaki `T01`–`T17` hedeflerine (YTD + çeyrek) ve sözlükteki `I* / F* / M* / R* / C01 / X02 / X03` ailelerine karşılık gelir. Geriye kalan **46 sütun**, veri izlenebilirliği, zaman sızıntısı kontrolü ve finansal alt kırılımlar için **fazladan/destekleyici** olarak eklenmiştir:
 
-### A. Kimlik, Kaynak, Yayın Zamanı ve Kalite Metadatası (27 Sütun — Model Girdisi Değildir)
+### A. Kimlik, Kaynak, Yayın Zamanı ve Kalite Metadatası (31 Sütun — Model Girdisi Değildir)
 1. `ticker`: BIST işlem kodu (30 şirket).
 2. `company_name`: Şirket tam unvanı.
 3. `year`: Mali yıl (`2010`–`2020`).

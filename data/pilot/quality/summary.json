@@ -1,0 +1,5169 @@
+{
+  "missing_reports": [],
+  "rows": 2010,
+  "columns": 169,
+  "missing_by_column": {
+    "ticker": 0,
+    "company_name": 0,
+    "sector_group": 0,
+    "C01_kap_main_sector": 0,
+    "C01_kap_sub_sector": 0,
+    "year": 0,
+    "quarter": 0,
+    "observation_period": 0,
+    "period_end_date": 0,
+    "first_published_at": 0,
+    "disclosure_index": 0,
+    "consolidation": 0,
+    "original_unit": 0,
+    "currency": 0,
+    "source_file": 0,
+    "source_sha256": 0,
+    "unit_multiplier": 0,
+    "report_available_at": 0,
+    "source_available_at": 0,
+    "earliest_known_publication_at": 0,
+    "publication_status": 0,
+    "net_monetary_gain_loss_ytd": 1658,
+    "cash_inflation_effect_ytd": 1864,
+    "T01_hasilat_ytd": 0,
+    "T02_satislarin_maliyeti_ytd": 1,
+    "T03_brut_kar_ytd": 0,
+    "T04_esas_faaliyet_kari_ytd": 1,
+    "F16_pazarlama_giderleri_ytd": 189,
+    "F16_genel_yonetim_giderleri_ytd": 8,
+    "F16_ar_ge_giderleri_ytd": 778,
+    "T05_finansman_gideri_ytd": 18,
+    "F07_finansman_geliri_ytd": 133,
+    "vergi_oncesi_kar_zarar_ytd": 0,
+    "T06_vergi_gideri_geliri_ytd": 8,
+    "T07_donem_net_kari_ytd": 0,
+    "T07_ana_ortaklik_net_kari_ytd": 140,
+    "T08_nakit_ve_nakit_benzerleri": 0,
+    "F10_kisa_vadeli_ticari_alacaklar": 12,
+    "F10_uzun_vadeli_ticari_alacaklar": 1116,
+    "T09_ticari_alacaklar": 1116,
+    "T10_stoklar": 27,
+    "F15_maddi_duran_varliklar": 0,
+    "F15_maddi_olmayan_duran_varliklar": 19,
+    "donen_varliklar": 8,
+    "duran_varliklar": 8,
+    "T11_toplam_varliklar": 0,
+    "F13_kisa_vadeli_finansal_borclar": 14,
+    "F13_uzun_vadeli_finansal_borclar": 141,
+    "T12_finansal_borclar": 141,
+    "kisa_vadeli_ticari_borclar": 13,
+    "uzun_vadeli_ticari_borclar": 1391,
+    "F12_ticari_borclar": 1391,
+    "F18_kisa_vadeli_ertelenmis_gelir_ve_avanslar": 472,
+    "F18_uzun_vadeli_ertelenmis_gelir_ve_avanslar": 1277,
+    "kisa_vadeli_yukumlulukler": 8,
+    "uzun_vadeli_yukumlulukler": 8,
+    "T13_toplam_yukumlulukler": 0,
+    "T14_toplam_ozkaynaklar": 0,
+    "T14_ana_ortakliga_ait_ozkaynaklar": 0,
+    "odenmis_sermaye": 1,
+    "kap_raporlanan_hbk_ytd": 240,
+    "T15_isletme_nakit_akisi_ytd": 0,
+    "T16_yatirim_nakit_akisi_ytd": 5,
+    "T17_finansman_nakit_akisi_ytd": 8,
+    "F15_amortisman_ve_itfa_ytd": 22,
+    "F15_capex_ytd": 81,
+    "accounting_regime": 0,
+    "functional_currency": 0,
+    "presentation_currency": 0,
+    "vintage_id": 0,
+    "price_level_date": 1973,
+    "basis_available_at": 0,
+    "T01_hasilat_ceyrek": 87,
+    "T02_satislarin_maliyeti_ceyrek": 88,
+    "T03_brut_kar_ceyrek": 87,
+    "T04_esas_faaliyet_kari_ceyrek": 88,
+    "F16_pazarlama_giderleri_ceyrek": 267,
+    "F16_genel_yonetim_giderleri_ceyrek": 95,
+    "F16_ar_ge_giderleri_ceyrek": 826,
+    "T05_finansman_gideri_ceyrek": 110,
+    "F07_finansman_geliri_ceyrek": 216,
+    "vergi_oncesi_kar_zarar_ceyrek": 87,
+    "T06_vergi_gideri_geliri_ceyrek": 97,
+    "T07_donem_net_kari_ceyrek": 87,
+    "T07_ana_ortaklik_net_kari_ceyrek": 229,
+    "net_monetary_gain_loss_ceyrek": 1733,
+    "T15_isletme_nakit_akisi_ceyrek": 255,
+    "T16_yatirim_nakit_akisi_ceyrek": 265,
+    "T17_finansman_nakit_akisi_ceyrek": 266,
+    "F15_amortisman_ve_itfa_ceyrek": 278,
+    "F15_capex_ceyrek": 346,
+    "cash_inflation_effect_ceyrek": 1976,
+    "available_at": 0,
+    "T01_quarter_method": 0,
+    "T07_quarter_method": 0,
+    "F07_net_finansman_ytd": 144,
+    "F07_net_finansman_ceyrek": 226,
+    "hisse_basina_kar_ytd": 141,
+    "hisse_basina_kar_ceyrek": 230,
+    "F01_hasilat_qoq_buyume": 491,
+    "F01_hasilat_yoy_buyume": 587,
+    "F03_brut_kar_marji": 211,
+    "F04_esas_faaliyet_marji": 88,
+    "F05_net_kar_marji": 87,
+    "F06_cfo_aktif_orani": 255,
+    "F06_tahakkuk_aktif_orani": 255,
+    "F09_nakit_aktif_orani": 0,
+    "F10_alacak_satis_orani": 1146,
+    "F11_stok_maliyet_orani": 114,
+    "F12_ticari_borc_maliyet_orani": 1401,
+    "F13_finansal_borc_aktif_orani": 141,
+    "F13_kisa_finansal_borc_aktif_orani": 14,
+    "F13_net_borc": 141,
+    "F14_ozkaynak_aktif_orani": 0,
+    "F14_borc_ozkaynak_orani": 22,
+    "F15_maddi_duran_varlik_aktif_orani": 0,
+    "F15_capex_hasilat_orani": 346,
+    "F16_pazarlama_hasilat_orani": 267,
+    "F16_genel_yonetim_hasilat_orani": 95,
+    "F18_ertelenmis_gelir_kisa_aktif_orani": 472,
+    "macro_observation_month": 0,
+    "industrial_production_observation_month": 0,
+    "M03_Faiz_Orani": 420,
+    "M03_Faiz_3Aylik_Degisim": 450,
+    "M04_TUFE_YoY": 0,
+    "M05_YIUFE_YoY": 0,
+    "R01_GPR": 0,
+    "R01_GPRC_TUR": 0,
+    "R04_GPRT": 0,
+    "R04_GPRA": 0,
+    "R02_GEPU_ppp": 0,
+    "M06_SanayiUretimi_YoY": 360,
+    "M01_USDTRY_seviye": 0,
+    "M01_USDTRY_90g_degisim_pct": 0,
+    "M02_EURTRY_seviye": 0,
+    "M02_EURTRY_90g_degisim_pct": 0,
+    "ofr_observation_date": 0,
+    "R03_OFR_FSI": 0,
+    "ofr_assumed_available_at": 0,
+    "R03_OFR_FSI_60d_mean": 0,
+    "gprd_observation_date": 0,
+    "R01_GPRD": 0,
+    "R04_GPRD_ACT": 0,
+    "R04_GPRD_THREAT": 0,
+    "gprd_assumed_available_at": 0,
+    "M01_USDTRY_q_mean": 0,
+    "M01_USDTRY_q_last": 0,
+    "M01_USDTRY_q_std": 0,
+    "M01_USDTRY_q_max": 0,
+    "M01_USDTRY_last15d_diff": 0,
+    "M02_EURTRY_q_mean": 0,
+    "M02_EURTRY_q_last": 0,
+    "M02_EURTRY_q_std": 0,
+    "M02_EURTRY_q_max": 0,
+    "M02_EURTRY_last15d_diff": 0,
+    "R03_OFR_FSI_q_mean": 0,
+    "R03_OFR_FSI_q_last": 0,
+    "R03_OFR_FSI_q_std": 0,
+    "R03_OFR_FSI_q_max": 0,
+    "R03_OFR_FSI_last15d_diff": 0,
+    "R01_GPRD_q_mean": 0,
+    "R01_GPRD_q_last": 0,
+    "R01_GPRD_q_std": 0,
+    "R01_GPRD_q_max": 0,
+    "R01_GPRD_last15d_diff": 0,
+    "macro_availability_policy": 0,
+    "X02_faiz_degisimi_x_finansal_borc_aktif": 588,
+    "X03_ofr_fsi_x_kisa_borc_aktif": 14
+  },
+  "missing_reason_counts": {
+    "not_applicable_nominal": 8206,
+    "source_value_unavailable": 1371,
+    "missing_component": 8894,
+    "unresolved_source_or_mapping": 5019,
+    "missing_quarter_component": 1341,
+    "insufficient_history": 150,
+    "external_observation_unavailable": 1230,
+    "unresolved": 323,
+    "incompatible_basis": 2865,
+    "missing_history_or_zero_base": 928,
+    "non_positive_equity": 22,
+    "income_statement_scope_mismatch": 130
+  },
+  "flagged_reports": [
+    {
+      "ticker": "ASELS",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "date_columns_corrected"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "date_columns_corrected"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "LOGO",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2011,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2011,
+      "quarter": 4,
+      "flags": [
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "NETAS",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2010,
+      "quarter": 4,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2011,
+      "quarter": 1,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2021,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2022,
+      "quarter": 4,
+      "flags": [
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ALCTL",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2012,
+      "quarter": 1,
+      "flags": [
+        "correction_uses_later_comparative"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2020,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KAREL",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TUPRS",
+      "year": 2013,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TUPRS",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TUPRS",
+      "year": 2014,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TUPRS",
+      "year": 2014,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TUPRS",
+      "year": 2022,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TUPRS",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "TUPRS",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TUPRS",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AYGAZ",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2014,
+      "quarter": 2,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2016,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "selected_version_later_than_earliest",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKSEN",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "selected_version_later_than_earliest",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2015,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2016,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2017,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2018,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2022,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2023,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ZOREN",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AKENR",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "date_columns_corrected"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "date_columns_corrected"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2011,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2013,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2013,
+      "quarter": 4,
+      "flags": [
+        "raw_source_row_shift_ar_ge",
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2015,
+      "quarter": 4,
+      "flags": [
+        "manual_unit_override"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2016,
+      "quarter": 1,
+      "flags": [
+        "manual_unit_override"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "THYAO",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2013,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2018,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CLEBI",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2010,
+      "quarter": 1,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "selected_version_later_than_earliest",
+        "date_columns_corrected",
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2011,
+      "quarter": 1,
+      "flags": [
+        "cogs_sign_normalized_from_gross_profit"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2012,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2022,
+      "quarter": 4,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2023,
+      "quarter": 1,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "selected_version_later_than_earliest",
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "selected_version_later_than_earliest",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "selected_version_later_than_earliest",
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "RYSAS",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2010,
+      "quarter": 1,
+      "flags": [
+        "non_standard_financial_leasing_bs_schema"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "non_standard_financial_leasing_bs_schema",
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "non_standard_financial_leasing_bs_schema"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2010,
+      "quarter": 4,
+      "flags": [
+        "non_standard_financial_leasing_bs_schema"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2011,
+      "quarter": 1,
+      "flags": [
+        "non_standard_financial_leasing_bs_schema"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2011,
+      "quarter": 2,
+      "flags": [
+        "non_standard_financial_leasing_bs_schema"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "non_standard_financial_leasing_bs_schema"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2011,
+      "quarter": 4,
+      "flags": [
+        "non_standard_financial_leasing_bs_schema"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2012,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2012,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2012,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2012,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2013,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2013,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement",
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2013,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2014,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2014,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2014,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2014,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2015,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2015,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement",
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2015,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement",
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2015,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2016,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2016,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement",
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2016,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2016,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2017,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2017,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2017,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2017,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2018,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2018,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2018,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2018,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2019,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2019,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2019,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2019,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2020,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2020,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2020,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2020,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2021,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2021,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2021,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2021,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2022,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2022,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2022,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2022,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2023,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2023,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2023,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "GSDDE",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2012,
+      "quarter": 1,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2019,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TAVHL",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2013,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2022,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "selected_version_later_than_earliest",
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "FROTO",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2010,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2010,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2011,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2011,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2011,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2012,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2012,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2012,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2012,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement",
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2013,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement",
+        "manual_unit_override"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement",
+        "selected_version_later_than_earliest",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2013,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2013,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2014,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2014,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2014,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement",
+        "manual_unit_override"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2014,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2015,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement",
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2015,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2015,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement",
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2015,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2016,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2016,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2016,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2016,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2017,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2017,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2017,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2017,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2018,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2018,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2018,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2018,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2019,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2019,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2019,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2019,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2020,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2020,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2020,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2020,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2021,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2021,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2021,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2021,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2022,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2022,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2022,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2022,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2023,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2023,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2023,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TOASO",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "mixed_activity_income_statement",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2010,
+      "quarter": 1,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2012,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2014,
+      "quarter": 2,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2014,
+      "quarter": 4,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2018,
+      "quarter": 3,
+      "flags": [
+        "date_columns_corrected"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "selected_version_later_than_earliest",
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "selected_version_later_than_earliest",
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "TTRAK",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2023,
+      "quarter": 3,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "OTKAR",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ARCLK",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ARCLK",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "ARCLK",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ARCLK",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ARCLK",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ARCLK",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "ARCLK",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ARCLK",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ARCLK",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ARCLK",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "ARCLK",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ARCLK",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BIMAS",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2011,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2015,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2022,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2023,
+      "quarter": 3,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "MGROS",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2012,
+      "quarter": 3,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2016,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2018,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2018,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2021,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "ULKER",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2011,
+      "quarter": 4,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2012,
+      "quarter": 1,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "gross_total_conflicts_with_complete_subtotals"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2021,
+      "quarter": 3,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CCOLA",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2022,
+      "quarter": 3,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "AEFES",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2015,
+      "quarter": 1,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "EREGL",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2018,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "KRDMD",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2011,
+      "quarter": 4,
+      "flags": [
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "CEMTS",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2010,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2011,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2011,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2012,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2012,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2013,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2013,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2014,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2014,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2015,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2015,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2016,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2016,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2017,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2017,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2018,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2018,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2019,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2019,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2020,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2020,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2021,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2021,
+      "quarter": 3,
+      "flags": [
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "BRSAN",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2010,
+      "quarter": 3,
+      "flags": [
+        "selected_version_later_than_earliest"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2012,
+      "quarter": 2,
+      "flags": [
+        "quarter_review_T01"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2017,
+      "quarter": 2,
+      "flags": [
+        "manual_unit_override"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2023,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2024,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2024,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2024,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2024,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2025,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2025,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2025,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2025,
+      "quarter": 4,
+      "flags": [
+        "unknown_basis",
+        "incompatible_basis_T01",
+        "incompatible_basis_T07"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2026,
+      "quarter": 1,
+      "flags": [
+        "unknown_basis"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2026,
+      "quarter": 2,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    },
+    {
+      "ticker": "SARKY",
+      "year": 2026,
+      "quarter": 3,
+      "flags": [
+        "unknown_basis",
+        "quarter_review_T01",
+        "quarter_review_T07"
+      ]
+    }
+  ],
+  "fully_point_in_time_verified": false,
+  "known_limitations": [
+    "CPI levels use archived tables, unverified release timestamps use next month end.",
+    "Unresolved quarterly differences are excluded per target in the matrix.",
+    "Monthly macro publication dates and historical vintages are not reconstructed.",
+    "OFR availability uses a declared US federal calendar estimate, not historical release timestamps.",
+    "Mixed financial/commercial income statement scopes need separate validation.",
+    "Later comparative KAREL correction requires original first-release evidence for PIT use.",
+    "M03 is the OECD overnight interbank proxy, not a commercial loan rate."
+  ]
+}

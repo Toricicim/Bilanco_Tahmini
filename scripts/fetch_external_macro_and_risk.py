@@ -20,11 +20,12 @@ Kaynaklar:
 - M06 (Sanayi Üretimi Yıllık % Değişim): OECD MEI / TÜİK (TUR.PRINTO01.GYSA.M)
 """
 
+import argparse
 import io
 import json
 import ssl
 import urllib.request
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 from pathlib import Path
 import pandas as pd
 from bs4 import BeautifulSoup
@@ -35,25 +36,57 @@ try:
 except Exception:
     SSL_CTX = ssl.create_default_context()
 
-from financial_quality import gprd_available_series, ofr_available_series
+from financial_quality import atomic_text, gprd_available_series, ofr_available_series
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 EXT_DIR = ROOT_DIR / "data" / "external"
 EXT_DIR.mkdir(parents=True, exist_ok=True)
 
 
+REFRESH = False
+STALE_INPUTS = []
+
+
 def download_bytes(url: str, cache_name: str) -> bytes:
     cache_path = EXT_DIR / cache_name
-    if cache_path.is_file() and cache_path.stat().st_size > 0:
+    if not REFRESH and cache_path.is_file() and cache_path.stat().st_size > 0:
         return cache_path.read_bytes()
+    from download_data import require_network
+    require_network()
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) BilancoTahminiResearch/1.0"
         },
     )
-    with urllib.request.urlopen(req, timeout=30, context=SSL_CTX) as resp:
-        data = resp.read()
+    try:
+        with urllib.request.urlopen(req, timeout=30, context=SSL_CTX) as resp:
+            data = resp.read()
+        if not data:
+            raise ValueError(f"Empty response for {cache_name}")
+        if cache_name.endswith(".json"):
+            payload = json.loads(data)
+            if cache_name.startswith("yahoo") and not payload.get("chart", {}).get("result"):
+                raise ValueError("No FX series")
+            if cache_name.startswith("oecd") and not payload.get("series", {}).get("docs"):
+                raise ValueError("No macro series")
+        if cache_name.endswith(".html") and b"<table" not in data.lower():
+            raise ValueError("No TCMB table")
+        if cache_name.endswith(".xls") and not data.startswith((b"PK", bytes.fromhex("d0cf11e0"))):
+            raise ValueError("Expected a workbook")
+        if cache_name.endswith(".csv") and b"<html" in data[:1024].lower():
+            raise ValueError("Expected a CSV")
+    except (OSError, ValueError) as exc:
+        if not REFRESH or not cache_path.is_file() or not cache_path.stat().st_size:
+            raise
+        STALE_INPUTS.append(cache_name)
+        print(f"UYARI: {cache_name} güncellenemedi ({exc}). Arşiv korunuyor.", flush=True)
+        return cache_path.read_bytes()
+    if cache_path.exists():
+        from financial_quality import sha256
+        archive = EXT_DIR / "versions" / sha256(cache_path)
+        archive.mkdir(parents=True, exist_ok=True)
+        (archive / cache_name).write_bytes(cache_path.read_bytes())
     cache_path.write_bytes(data)
     return data
 
@@ -118,8 +151,8 @@ def fetch_ofr_fsi() -> pd.DataFrame:
 
 def fetch_fx_daily(symbol: str, col_name: str, cache_name: str) -> pd.DataFrame:
     print(f"[M01/M02] {col_name} gunluk kur verisi indiriliyor...")
-    # 2008-01-01 (1199145600) to 2022-01-01 (1640995200)
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?period1=1199145600&period2=1640995200&interval=1d"
+    end = int(datetime.now(timezone.utc).timestamp())
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?period1=1199145600&period2={end}&interval=1d"
     raw = download_bytes(url, cache_name)
     data = json.loads(raw)["chart"]["result"][0]
     timestamps = data["timestamp"]
@@ -127,7 +160,7 @@ def fetch_fx_daily(symbol: str, col_name: str, cache_name: str) -> pd.DataFrame:
     rows = []
     for ts, c in zip(timestamps, closes):
         if c is not None and c > 0:
-            d = datetime.utcfromtimestamp(ts).date()
+            d = datetime.fromtimestamp(ts, timezone.utc).date()
             rows.append({"date": d, col_name: float(c)})
     df = pd.DataFrame(rows).drop_duplicates("date").sort_values("date")
     return df
@@ -216,14 +249,12 @@ def build_macro_and_risk_tables():
 
     # Save monthly table
     monthly_out = EXT_DIR / "monthly_macro_and_risk.csv"
-    monthly.to_csv(monthly_out, index=False, encoding="utf-8")
+
     print(f"Aylik makro ve risk tablosu kaydedildi: {monthly_out} ({len(monthly)} ay)")
 
     # Merge daily series (FX + OFR FSI + Daily GPRD)
     daily = df_usd.merge(df_eur, on="date", how="outer").merge(df_ofr, on="date", how="outer")
     daily = daily.sort_values("date").reset_index(drop=True)
-    daily["USDTRY"] = daily["USDTRY"].ffill()
-    daily["EURTRY"] = daily["EURTRY"].ffill()
     # Keep actual business-day FX observations un-ffilled across weekend GPRD rows
     daily["USDTRY_obs"] = daily["USDTRY"]
     daily["EURTRY_obs"] = daily["EURTRY"]
@@ -232,8 +263,8 @@ def build_macro_and_risk_tables():
         min_d, max_d = daily["date"].min(), daily["date"].max()
         df_gprd_slice = df_gprd[(df_gprd["date"] >= min_d) & (df_gprd["date"] <= max_d)]
         daily = daily.merge(df_gprd_slice, on="date", how="outer").sort_values("date").reset_index(drop=True)
-        daily["USDTRY"] = daily["USDTRY"].ffill()
-        daily["EURTRY"] = daily["EURTRY"].ffill()
+        daily["USDTRY"] = daily["USDTRY"].ffill(limit=5)
+        daily["EURTRY"] = daily["EURTRY"].ffill(limit=5)
 
     # Work on real FSI and GPRD observations before merging back to the daily calendar.
     # The calendar is an explicit approximation; historical vintages are separate.
@@ -257,9 +288,15 @@ def build_macro_and_risk_tables():
         if "R04_GPRD_THREAT" in daily.columns:
             daily["GPRD_THREAT_avail"] = daily.pop("R04_GPRD_THREAT")
     daily_out = EXT_DIR / "daily_fx_and_fsi.csv"
-    daily.to_csv(daily_out, index=False, encoding="utf-8")
+    atomic_text(monthly_out, monthly.to_csv(index=False))
+    atomic_text(daily_out, daily.to_csv(index=False))
     print(f"Gunluk kur, OFR FSI ve GPRD tablosu kaydedildi: {daily_out} ({len(daily)} gun)")
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--refresh", action="store_true", help="Archive and refresh cached inputs")
+    REFRESH = parser.parse_args().refresh
     build_macro_and_risk_tables()
+    if STALE_INPUTS:
+        raise SystemExit("Kısmi güncelleme. Eski sürümü kullanılan girdiler: " + ", ".join(STALE_INPUTS))

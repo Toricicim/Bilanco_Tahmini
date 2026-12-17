@@ -279,6 +279,18 @@ class FullBuildRegressions(unittest.TestCase):
         cls.frame, cls.quality = parser.build_dataset(return_quality=True)
         cls.rows = cls.frame.set_index(["ticker", "year", "quarter"])
 
+    def test_source_quarters_and_scope_change(self):
+        for key, revenue, profit in [(("TTRAK",2018,3),876152295,29176025),
+                                     (("THYAO",2010,3),2539188850,-22712375)]:
+            r = self.rows.loc[key]
+            self.assertEqual(r.T01_hasilat_ceyrek,revenue)
+            self.assertEqual(r.T07_donem_net_kari_ceyrek,profit)
+        for ticker in ["NETAS","CEMTS"]:
+            r = self.rows.loc[ticker,2011,4]
+            self.assertTrue(pd.isna(r.T01_hasilat_ceyrek))
+            self.assertTrue(pd.notna(r.T01_hasilat_ytd))
+            self.assertEqual(r.T01_quarter_method,"incompatible_basis")
+
     def test_karel_correction_matches_cash_bridge(self):
         row = self.rows.loc[("KAREL", 2012, 1)]
         self.assertEqual(row.T16_yatirim_nakit_akisi_ytd, -4_778_913)
@@ -380,7 +392,14 @@ class FullBuildRegressions(unittest.TestCase):
             canon_path = Path(temp) / "canon.csv"
             self.frame.to_csv(canon_path, index=False)
             matrix = tm_builder.build_training_matrix(canonical_csv=canon_path)
-        self.assertEqual(len(matrix), 5280)
+        self.assertEqual(len(matrix), 4*len(self.frame))
+        for ticker, year in (("TTRAK",2010),("EREGL",2015)):
+            row = matrix[(matrix.ticker==ticker)&(matrix.year==year)&(matrix.quarter==1)&(matrix.horizon_days==120)].iloc[0]
+            self.assertFalse(row.eligible_for_nowcast)
+        self.assertFalse((pd.to_datetime(matrix.history_available_at) >= pd.to_datetime(matrix.t0_date)+pd.Timedelta(days=1)).any())
+        self.assertFalse((matrix.eligible_T01 & matrix.qa_flags.fillna("").str.contains("quarter_review_T01")).any())
+        self.assertFalse((matrix.eligible_T07 & matrix.qa_flags.fillna("").str.contains("quarter_review_T07")).any())
+        self.assertFalse((matrix.eligible_T11 & matrix.last_known_scale.isna()).any())
         q1_60 = matrix[(matrix["observation_period"] == "2019Q1") & (matrix["horizon_days"] == 60)].iloc[0]
         self.assertEqual(q1_60["t0_date"], "2019-03-02")
         self.assertEqual(q1_60["macro_obs_month_lag1"], "2019-01")

@@ -1,0 +1,12 @@
+{
+  "matrix": "c8136ceddcc9ba27c3f3445e25f5039bed07af953dcb80b3af85ffda69e0ba93",
+  "canonical": "31625791ab79ea78eaf19b640d843ed0eef0b0309863726ba3b8e01ac3babbed",
+  "builder": "f68a04f66d0e81043988bf50fd3b574354013b30f9f1ac4711558cac3116946f",
+  "inflation": "400222545ea02368b687581faa31cbc6a9da51590f13e69086e54ac7abc1df91",
+  "external": {
+    "cpi_levels.csv": "38f73a4322c50eddafd550efdfe6248f92931baf9ae7d6acf3e7a525103df1d3",
+    "monthly_macro_and_risk.csv": "622b135c6c22edce2da3b075b50c751ebc347acf2341d1fbb0d14bbdef29ec95",
+    "daily_fx_and_fsi.csv": "8ddd0094ffeb2a37e95c9e0a7d2a3955686af29bc3c75c006690152ad1afa2fe"
+  },
+  "fully_point_in_time_verified": false
+}

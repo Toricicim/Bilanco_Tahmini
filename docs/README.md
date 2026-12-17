@@ -1,6 +1,8 @@
 # Bilanço tahmini belgeleri
 
-Son düzenleme: **8 Kasım 2026**. Belgeler iki çalışma alanına ayrılır. Henüz eğitilmiş model veya çalışan site yoktur.
+[TMS 29 araştırması ve gerçek veri örnekleri](model_oncesi/TMS29.md) · [Önerilen değişkenlerin kullanım ve eksik durumu](model_oncesi/DEGISKEN_DURUMU_VE_EKSIKLER.md) · [Değişken listesi](model_oncesi/DEGISKEN_LISTESI.md)
+
+Son düzenleme: **17 Aralık 2026**. Belgeler iki çalışma alanına ayrılır. Henüz eğitilmiş model veya çalışan site yoktur.
 
 Yeni AI/geliştirici önce [çalışma rehberini](../AGENTS.md) ve [geliştirme günlüğünü](GELISTIRME_GUNLUGU.md) okumalıdır. Her commitin gerekçesi, kontrolleri ve kalan işleri günlükte kaydedilir.
 

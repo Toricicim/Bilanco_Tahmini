@@ -1,5 +1,7 @@
 # Model öncesi: geliştirme, eğitim ve doğrulama
 
+[TMS 29 araştırması ve gerçek veri örnekleri](TMS29.md) · [Önerilen değişkenlerin kullanım ve eksik durumu](DEGISKEN_DURUMU_VE_EKSIKLER.md) · [Değişken listesi](DEGISKEN_LISTESI.md)
+
 Bu çalışma alanının çıktısı, yeni şirket/dönem verisine uygulanabilen **doğrulanmış ve sürümlenmiş bir model paketidir**. Araştırma, veri hazırlama, değişken seçimi, model eğitimi ve zaman dışı test burada yürütülür. “Model öncesi” ilk modeli hazırlamayı anlatır; yeni sürüm gerektiğinde aynı iş akışına geri dönülür.
 
 ## Yapılacak işler

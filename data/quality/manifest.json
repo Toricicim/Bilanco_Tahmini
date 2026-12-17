@@ -1,22 +1,34 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
+  "inflation_sha256": "400222545ea02368b687581faa31cbc6a9da51590f13e69086e54ac7abc1df91",
+  "basis_sha256": "77bd72b52292b2ad362725e377eceee6b042846adb2e2bea5a478b1475f56478",
   "timestamp_timezone": "Europe/Istanbul for KAP timestamps; daily market series retain source date conventions",
   "csv_files": [
     {
       "path": "data/bist_bilanco_tahmini_2010_2020.csv",
-      "sha256": "302899164c858be3377e1f1abf32140633ddb9a89862ddd31f247b1db3c698d5"
+      "sha256": "31625791ab79ea78eaf19b640d843ed0eef0b0309863726ba3b8e01ac3babbed"
     }
   ],
-  "parser_sha256": "b55fac83de987c89f01587f1ba60ad725d78756ae05a62ef392e16629d9df67c",
-  "quality_code_sha256": "9ea6b1fefc0194a735ffd155a9903537ba892799a9b8a32557d56ae53b83c5ba",
+  "parser_sha256": "32bc7434529b194b996f9569cf8baab16c94f780ad5e5bb91baa3183234888ec",
+  "quality_code_sha256": "8ee4057c1a09948e61b3dbb618954fe9bfd10d33e9da60cbf79ed1805969b746",
+  "catalog_versions": {
+    "2026_2026-12-17.json": "f871d62d6202c179c6a312fcc3be287733a2c1db3e0d5250abb40f116bf1dede",
+    "2021_2021-12-31.json": "170c944db133410c02df25b03e06101f82963056ba1d3ac84ee05f6d34f00898",
+    "2025_2025-12-31.json": "9adb1047195fe036bf40d4780d49813697bf32344d3d9ba8494d4ee66ccf2270",
+    "2022_2022-12-31.json": "56e75f6b41cc62364605b28da6f2c726e212b915cecd68085df61932c67070d9",
+    "2023_2023-12-31.json": "977b1e97742bd6ba10cf87cb8597ae7aaa76bb1364b56bc39525103d5c0d88de",
+    "2024_2024-12-31.json": "f77f109f2ad58800fde1110571cc3c111dd337f9cefcaa0f929225189026bb42"
+  },
   "catalog_sha256": "d6245d36ec56fe5a582a4fdcae0bc53130094d016da4dd1f383fb84ba5703798",
   "external_sha256": {
-    "monthly_macro_and_risk.csv": "dcb060e54147861bdf1dd82ed9efca0a285a2e81593f5c5e63e8f7046477dddc",
-    "daily_fx_and_fsi.csv": "f3db1e8d5a59d6b87c07e0a4facbfa78e8f7c7190897b61a54cd9ab2139a4fe0"
+    "monthly_macro_and_risk.csv": "622b135c6c22edce2da3b075b50c751ebc347acf2341d1fbb0d14bbdef29ec95",
+    "daily_fx_and_fsi.csv": "8ddd0094ffeb2a37e95c9e0a7d2a3955686af29bc3c75c006690152ad1afa2fe",
+    "cpi_levels.csv": "38f73a4322c50eddafd550efdfe6248f92931baf9ae7d6acf3e7a525103df1d3"
   },
   "diagnostics_sha256": {
-    "financial_sources.jsonl.gz": "953acb2b121e923d9583f7e8a91a355174e9c2fe9e80408a82fdf402be55c220",
-    "missing_values.jsonl.gz": "f0664925f3a4338e4c9ffbccbe5051cb22104f858355c96e123595e11b3cb067",
-    "summary.json": "5859d71c0e19fdfc111cdc8c36df7dea8976ce552fa5defb385a0f982dcd770e"
+    "financial_sources.jsonl.gz": "7656dd88910c9c4675de315a0f8f32e5ab3d1eae7fc45fb585c6b1c87f1bba84",
+    "missing_values.jsonl.gz": "3c023af3d92cb3359ea68aa6911a36b321ce8b8e6bf9bcee6dd3b8ddbd3fba49",
+    "summary.json": "1490ae20562a7824de82a100a2c50c8be13d7f5ef27173b1499be6dd4c2eb8bb",
+    "quarter_review.json": "477204fbb85285fa8d1f4b30bf92745901775ebef36e0bb13863c6b399354f66"
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "version": "0.2.0",
-  "updated_at": "2026-11-08",
+  "version": "0.3.0",
+  "updated_at": "2026-12-17",
   "purpose": "Finans dışı BIST şirketlerinin açıklanmamış hedef çeyreğine ait ana finansal kalemleri tahmin etmek için yaşayan aday girdi sözlüğü. Şirket özelinde kurulmaz; savunma yalnızca aynı olayın farklı sonuç doğurabileceği faaliyetlerden biridir. Hisse fiyatı yönü bu kayıt kapsamındaki hedef değildir.",
   "confirmed_input_ids": [
     "R01",
@@ -13,7 +13,8 @@
     "Tek şirket çalışması yapılmayacak. Ortak olay + tarihsel şirket profili + hedef/zaman ayrımı kullanılacak.",
     "Şirketlere savaşta kazanır/kaybeder etiketi verilmeyecek; etki işareti ve gecikmesi veriden öğrenilecek.",
     "Sektör kategorisi başlangıç bilgisi; faaliyet payı, coğrafya, finansman ve tedarik profilleri ayrıca değerlendirilecek.",
-    "Bütün adaylar aynı anda kullanılmayacak. P0 pilot, P1 veri uygunsa ek, P2 sonraki aşama."
+    "Bütün adaylar aynı anda kullanılmayacak. P0 pilot, P1 veri uygunsa ek, P2 sonraki aşama.",
+    "Orijinal TL saklanır. Ortak model geçmiş reel ölçek, oran, büyüme ve rapor rejimini kullanır. Hedef ölçeği tahmin anında bilinen son pozitif aktiftir."
   ],
   "priorities": {
     "P0": "İlk temel deney ve veri pilotu için önerilen aile; kullanımı/faydası henüz doğrulanmış değil.",
@@ -2315,6 +2316,213 @@
       "definition_version": 1,
       "decision_note": "Beş uzman incelemesinden türetilmiş aday; öncelik performans garantisi değildir.",
       "dependency_policy": "channel_specific"
+    },
+    {
+      "id": "I01",
+      "group": "financial",
+      "label": "Raporlama temeli",
+      "priority": "P0",
+      "selection_status": "candidate",
+      "data_status": "partial",
+      "evidence_status": "untested",
+      "direction_policy": "learn_from_data",
+      "definition": "Geçmiş raporun rejimi, satın alma gücü, sunum ve geçerli para birimi.",
+      "raw_components": [
+        "accounting_regime",
+        "price_level_date",
+        "presentation_currency",
+        "functional_currency",
+        "last_known_tms29"
+      ],
+      "representation": "accounting_regime price_level_date presentation_currency functional_currency last_known_tms29",
+      "unit": "rejim kategorisi, ISO para kodu ve tarih",
+      "period_type": "quarterly",
+      "related_targets": [
+        "T01",
+        "T07",
+        "T11",
+        "T14"
+      ],
+      "source_ids": [
+        "S06",
+        "S14"
+      ],
+      "depends_on": [],
+      "applicability": "finans dışı şirketler",
+      "availability_rule": "available_at <= t0; sonradan açıklanan/revize edilen değer geçmişe doldurulmaz",
+      "allowed_history": "Hedef mali çeyrek q: ilk finansal referanslar q−1 ve q−4, sadece t0 anında biliniyorsa; makro/profil için ilk temsile bak.",
+      "missing_policy": "Eksik sıfır değildir; neden, kapsam ve gözlem yaşı saklanır. Uygulanamaz ile açıklanmamış ayrı.",
+      "caveat": "Geçmiş rapor ve endeks sürümü doğrulanmadan gerçek zaman iddiası kurulmaz.",
+      "owner": null,
+      "last_reviewed": "2026-12-17",
+      "definition_version": 1,
+      "decision_note": "TMS 29 ortak model deneyi, katkısı ölçülecek.",
+      "dependency_policy": "all"
+    },
+    {
+      "id": "I02",
+      "group": "macro",
+      "label": "Aylık TÜFE düzeyi",
+      "priority": "P0",
+      "selection_status": "candidate",
+      "data_status": "partial",
+      "evidence_status": "untested",
+      "direction_policy": "learn_from_data",
+      "definition": "Zincirlenmiş TÜFE, 2003=100. Yayın zamanı eksikse yalnız geriye dönük deney.",
+      "raw_components": [
+        "index_level",
+        "base_year",
+        "published_at"
+      ],
+      "representation": "index_level base_year published_at",
+      "unit": "aylık endeks (zincirlenmiş 2003=100)",
+      "period_type": "monthly",
+      "related_targets": [
+        "T01",
+        "T07",
+        "T11",
+        "T14"
+      ],
+      "source_ids": [
+        "S06",
+        "S14"
+      ],
+      "depends_on": [],
+      "applicability": "finans dışı şirketler",
+      "availability_rule": "Endeks yayın zamanı t0 kesimini geçemez. Tarih yoksa sonraki ay sonu varsayımı yalnız retrospektif deneyde kullanılabilir.",
+      "allowed_history": "Hedef mali çeyrek q: ilk finansal referanslar q−1 ve q−4, sadece t0 anında biliniyorsa; makro/profil için ilk temsile bak.",
+      "missing_policy": "Eksik sıfır değildir; neden, kapsam ve gözlem yaşı saklanır. Uygulanamaz ile açıklanmamış ayrı.",
+      "caveat": "Geçmiş rapor ve endeks sürümü doğrulanmadan gerçek zaman iddiası kurulmaz.",
+      "owner": null,
+      "last_reviewed": "2026-12-17",
+      "definition_version": 1,
+      "decision_note": "TMS 29 ortak model deneyi, katkısı ölçülecek.",
+      "dependency_policy": "all"
+    },
+    {
+      "id": "I03",
+      "group": "financial",
+      "label": "Reel geçmiş",
+      "priority": "P0",
+      "selection_status": "candidate",
+      "data_status": "partial",
+      "evidence_status": "untested",
+      "direction_policy": "learn_from_data",
+      "definition": "Pozitif geçmiş aktif ve hasılat logu, karşılaştırılabilir reel hasılat değişimleri.",
+      "raw_components": [
+        "log_real_assets",
+        "log_real_revenue",
+        "real_revenue_growth_qoq",
+        "real_revenue_growth_yoy",
+        "last_known_scale_age_days"
+      ],
+      "representation": "log_real_assets log_real_revenue real_revenue_growth_qoq real_revenue_growth_yoy last_known_scale_age_days",
+      "unit": "ln(reel TL), ondalık değişim ve gün",
+      "period_type": "quarterly",
+      "related_targets": [
+        "T01",
+        "T07",
+        "T11",
+        "T14"
+      ],
+      "source_ids": [
+        "S06",
+        "S14"
+      ],
+      "depends_on": [],
+      "applicability": "finans dışı şirketler",
+      "availability_rule": "available_at <= t0; sonradan açıklanan/revize edilen değer geçmişe doldurulmaz",
+      "allowed_history": "Hedef mali çeyrek q: ilk finansal referanslar q−1 ve q−4, sadece t0 anında biliniyorsa; makro/profil için ilk temsile bak.",
+      "missing_policy": "Eksik sıfır değildir; neden, kapsam ve gözlem yaşı saklanır. Uygulanamaz ile açıklanmamış ayrı.",
+      "caveat": "Geçmiş rapor ve endeks sürümü doğrulanmadan gerçek zaman iddiası kurulmaz.",
+      "owner": null,
+      "last_reviewed": "2026-12-17",
+      "definition_version": 1,
+      "decision_note": "TMS 29 ortak model deneyi, katkısı ölçülecek.",
+      "dependency_policy": "all"
+    },
+    {
+      "id": "I04",
+      "group": "financial",
+      "label": "Parasal kazanç ve nakit etkisi",
+      "priority": "P0",
+      "selection_status": "candidate",
+      "data_status": "partial",
+      "evidence_status": "untested",
+      "direction_policy": "learn_from_data",
+      "definition": "Net parasal pozisyon sonucu ve nakit üzerindeki enflasyon etkisi ayrı akışlardır.",
+      "raw_components": [
+        "net_monetary_gain_loss_ytd",
+        "net_monetary_gain_loss_ceyrek",
+        "cash_inflation_effect_ytd",
+        "cash_inflation_effect_ceyrek",
+        "last_known_monetary_gain_assets"
+      ],
+      "representation": "net_monetary_gain_loss_ytd net_monetary_gain_loss_ceyrek cash_inflation_effect_ytd cash_inflation_effect_ceyrek last_known_monetary_gain_assets",
+      "unit": "TL ve aktif payı",
+      "period_type": "quarterly",
+      "related_targets": [
+        "T01",
+        "T07",
+        "T11",
+        "T14"
+      ],
+      "source_ids": [
+        "S06",
+        "S14"
+      ],
+      "depends_on": [],
+      "applicability": "finans dışı şirketler",
+      "availability_rule": "available_at <= t0; sonradan açıklanan/revize edilen değer geçmişe doldurulmaz",
+      "allowed_history": "Hedef mali çeyrek q: ilk finansal referanslar q−1 ve q−4, sadece t0 anında biliniyorsa; makro/profil için ilk temsile bak.",
+      "missing_policy": "Eksik sıfır değildir; neden, kapsam ve gözlem yaşı saklanır. Uygulanamaz ile açıklanmamış ayrı.",
+      "caveat": "Geçmiş rapor ve endeks sürümü doğrulanmadan gerçek zaman iddiası kurulmaz.",
+      "owner": null,
+      "last_reviewed": "2026-12-17",
+      "definition_version": 1,
+      "decision_note": "TMS 29 ortak model deneyi, katkısı ölçülecek.",
+      "dependency_policy": "all"
+    },
+    {
+      "id": "I05",
+      "group": "interaction",
+      "label": "Enflasyon maruziyeti",
+      "priority": "P0",
+      "selection_status": "candidate",
+      "data_status": "partial",
+      "evidence_status": "untested",
+      "direction_policy": "learn_from_data",
+      "definition": "Geçmiş nakit ve ticari alacaklardan finansal ve ticari borçlar düşülür, aktife bölünür. Kısmi vekildir.",
+      "raw_components": [
+        "inventory_to_assets",
+        "monetary_exposure_proxy",
+        "inflation_x_inventory",
+        "inflation_x_monetary_exposure"
+      ],
+      "representation": "inventory_to_assets monetary_exposure_proxy inflation_x_inventory inflation_x_monetary_exposure",
+      "unit": "ondalık oran ve çarpım",
+      "period_type": "quarterly",
+      "related_targets": [
+        "T01",
+        "T07",
+        "T11",
+        "T14"
+      ],
+      "source_ids": [
+        "S06",
+        "S14"
+      ],
+      "depends_on": [],
+      "applicability": "finans dışı şirketler",
+      "availability_rule": "available_at <= t0; sonradan açıklanan/revize edilen değer geçmişe doldurulmaz",
+      "allowed_history": "Hedef mali çeyrek q: ilk finansal referanslar q−1 ve q−4, sadece t0 anında biliniyorsa; makro/profil için ilk temsile bak.",
+      "missing_policy": "Eksik sıfır değildir; neden, kapsam ve gözlem yaşı saklanır. Uygulanamaz ile açıklanmamış ayrı.",
+      "caveat": "Geçmiş rapor ve endeks sürümü doğrulanmadan gerçek zaman iddiası kurulmaz.",
+      "owner": null,
+      "last_reviewed": "2026-12-17",
+      "definition_version": 1,
+      "decision_note": "TMS 29 ortak model deneyi, katkısı ölçülecek.",
+      "dependency_policy": "all"
     }
   ],
   "sources": {
@@ -2448,7 +2656,10 @@
     "Eksik sıfır değildir. not_disclosed, not_applicable, not_extracted, unavailable_vintage ayrılır. Payı bilinmeyen coğrafya gizlice sıfır veya yeniden normalize edilmiş tam kapsama yapılmaz.",
     "Ağaç modelleri etkileşimleri kendileri öğrenebilir. Çarpım sütunlarının ek katkısı ayrıca ölçülür; uzman görüşüyle dayatılan etki varsa öğrenilmiş tahmin diye sunulmaz.",
     "Yıllık değişim, gözlemin kendi mali çeyreğinin dört çeyrek öncesine göre hesaplanır: son bilinen r için değer(r) − değer(r−4). r=q−1 ise karşılık q−5 olur. Hedef q için q−4 mevsimsel referansı ayrı kavramdır.",
-    "depends_on aile düzeyindeki ilişkili girdileri listeler. dependency_policy=all seçilen temsilin bütün girdilerini, channel_specific ise kur/ürün/coğrafya kanalına uygun alt kümeyi gerektirir; ilgisiz para birimi veya tedarik alanı zorunlu değildir."
+    "depends_on aile düzeyindeki ilişkili girdileri listeler. dependency_policy=all seçilen temsilin bütün girdilerini, channel_specific ise kur/ürün/coğrafya kanalına uygun alt kümeyi gerektirir; ilgisiz para birimi veya tedarik alanı zorunlu değildir.",
+    "S son bilinen pozitif aktif. T01, T07 ve T14 için y/S, T11 için ln(y/S). Tek çeyrek doğrulanamazsa akış hedefi maskelenir.",
+    "Gelir ve nakit akışında açıklanan üç ay sıfır dahil önceliklidir. Fark için aynı rejim ve kapsam gerekir. TMS 29 içinde geçmiş YTD fiyat düzeyi taşınır. Geçişte güvenilir çeyrek yoksa yalnız yıllık toplam saklanır.",
+    "Hedef dönemin rapor rejimi, karşılaştırmalı düzeltmesi, hedef değeri ve kalite maskesi özellik değildir. Etiketler de eğitim kesiminde yayımlanmış olmalıdır."
   ],
   "observation_fields": {
     "feature_id": "Bu sözlükteki değişken ailesi.",
@@ -2499,6 +2710,26 @@
       "id": "E5",
       "inputs": "E1 + eğitimden ölçeklenen birleşik stres özeti",
       "question": "Ayrı endeksli E2’ye alternatif tek skor nasıl?"
+    },
+    {
+      "id": "E6",
+      "inputs": "Ham TL gecikmeleri ile ölçekli hedef ve dikey oranlar",
+      "question": "Son bilinen ve mevsimsel kıyasa göre hangi hedef ve ufukta kazanım var?"
+    },
+    {
+      "id": "E7",
+      "inputs": "Dikey oranlar + log reel aktif ve satış + reel satış değişimi + geçmiş rejim + enflasyon etkileşimleri",
+      "question": "Büyüklük ve rejim bilgisi yalnız oranlara ne ekliyor?"
+    },
+    {
+      "id": "E8",
+      "inputs": "E7 girdileri, tam geçmiş, kayan pencere, azalan ağırlık ve rejim bazlı ayrı modeller",
+      "question": "2023 kırılması sonrasında eski örnekler hangi ufukta yararlı?"
+    },
+    {
+      "id": "E9",
+      "inputs": "Geçmiş aktife göre ölçekli hedefe karşı mevsimsel ölçekli fark, pozitif satışta reel büyüme",
+      "question": "Gelecekteki TÜFE kullanılmadan TL hatası hangi dönüşümde azalıyor?"
     }
   ],
   "evaluation_note": "Karşılaştırmalar aynı şirket–hedef–tarih örnekleminde ve benzer ayar bütçesiyle yapılır. Önce takvim çeyrekleri bölünür; bütün şirket satırları o tarih bloklarına atanır. Ortak risk değerinin çok şirkete kopyalanması bağımsız makro örneklem sayısını artırmaz. Kalem bazında hata, mevsimsel kıyasa göre fark, kapsama ve çeyrek bloklu belirsizlik raporlanır. SHAP açıklamaya yardımcıdır; ek katkı veya nedensellik kanıtı değildir. Kriz ve başarılı örnekler test sonucuna bakılarak seçilmez.",
@@ -2534,6 +2765,11 @@
     }
   ],
   "change_log": [
+    {
+      "date": "2026-12-17",
+      "version": "0.3.0",
+      "note": "I01–I05 kısmen eşlendi. Dört hedefte TL dönüşümü, tek çeyrek maskesi ve E6–E9 deneyleri tanımlandı. Performans doğrulaması açık."
+    },
     {
       "version": "0.2.0",
       "date": "2026-11-08",

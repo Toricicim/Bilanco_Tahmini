@@ -20,9 +20,43 @@ ROOT = Path(__file__).resolve().parents[1]
 CSV_NAME = "bist_bilanco_tahmini_2010_2020.csv"
 
 
-def audit(data_dir=None):
+def audit_matrix(path, canonical):
+    errors = []
+    manifest = path.with_suffix(".manifest.json")
+    if not manifest.exists():
+        return ["Matrix manifest missing"]
+    evidence = json.loads(manifest.read_text())
+    files = {"matrix":path, "canonical":canonical, "builder":Path(__file__).with_name("build_training_matrix.py"),
+             "inflation":Path(__file__).with_name("inflation_adjustments.py")}
+    for key,source in files.items():
+        if evidence.get(key) != sha256(source):
+            errors.append(f"Matrix mismatch: {key}")
+    for name, digest in evidence["external"].items():
+        if sha256(ROOT/"data/external"/name) != digest:
+            errors.append(f"Matrix external mismatch: {name}")
+    m = pd.read_csv(path)
+    if m.duplicated(["ticker","observation_period","horizon_days"]).any() or len(m)!=4*len(pd.read_csv(canonical)):
+        errors.append("Matrix key/size mismatch")
+    cutoff = pd.to_datetime(m.t0_date)+pd.Timedelta(days=1)
+    if (pd.to_datetime(m.history_available_at) >= cutoff).any():
+        errors.append("Future financial history")
+    if (m.eligible_for_nowcast & ((pd.to_datetime(m.earliest_known_publication_at)<cutoff) |
+                                  (pd.to_datetime(m.report_available_at)<cutoff) | m.report_available_at.isna())).any():
+        errors.append("Already published or undated nowcast")
+    from inflation_adjustments import TARGETS, to_tl
+    for code, field in TARGETS.items():
+        use = m["eligible_"+code]
+        if (use & ~m.eligible_for_nowcast).any() or not use.equals(m["scaled_"+code].notna()):
+            errors.append(f"Invalid {code} mask")
+        amount = to_tl(code,m.loc[use,"scaled_"+code],m.loc[use,"last_known_scale"])
+        if not np.allclose(amount,m.loc[use,"target_"+field],atol=.01,rtol=1e-10):
+            errors.append(f"Invalid {code} transformation")
+    return errors
+
+
+def audit(data_dir=None, csv_name=CSV_NAME, matrix=None):
     directory = Path(data_dir) if data_dir else ROOT / "data"
-    path = directory / CSV_NAME
+    path = directory / csv_name
     errors, review = [], []
     if not path.is_file():
         return {"errors": [f"Canonical CSV missing: {path}"], "review": [], "exit_code": 1}
@@ -38,7 +72,7 @@ def audit(data_dir=None):
     if frame.duplicated(keys).any():
         errors.append("Duplicate company-quarter keys")
     if len(frame) != frame.ticker.nunique() * frame.observation_period.nunique():
-        errors.append("Unbalanced company-quarter panel")
+        review.append("Unbalanced panel: report missing company periods")
     if np.isinf(frame.select_dtypes("number").to_numpy()).any():
         errors.append("Infinite numeric values")
     required = ["source_file", "source_sha256", "available_at", "report_available_at", "publication_status"]
@@ -91,6 +125,12 @@ def audit(data_dir=None):
         errors.append("Missing completed build manifest")
     else:
         manifest = json.loads(manifest_path.read_text())
+        if manifest.get("inflation_sha256") != sha256(Path(__file__).with_name("inflation_adjustments.py")):
+            errors.append("Inflation code changed")
+        if manifest.get("basis_sha256") != sha256(ROOT / "data/report_basis.json"):
+            errors.append("Basis evidence changed")
+        if manifest.get("catalog_versions") != {f.name:sha256(f) for f in (ROOT / "data/kap_catalog_versions").glob("*.json")}:
+            errors.append("Publication snapshots changed")
         hashes = {item["sha256"] for item in manifest["csv_files"]}
         if sha256(path) not in hashes:
             errors.append("CSV hash does not match completed build manifest")
@@ -112,9 +152,30 @@ def audit(data_dir=None):
             source = ROOT / str(row.source_file)
             if not source.exists() or sha256(source) != row.source_sha256:
                 errors.append(f"Raw source hash mismatch: {row.source_file}")
+    if matrix is not None:
+        errors.extend(audit_matrix(matrix,path))
+    daily = pd.read_csv(ROOT / "data/external/daily_fx_and_fsi.csv")
+    for fx in ["USDTRY_obs","EURTRY_obs"]:
+        dates = daily.loc[daily[fx].notna(),"date"]
+        if dates.empty or dates.max() < frame.period_end_date.max():
+            review.append(f"Check {fx} coverage through {frame.period_end_date.max()}")
+        if daily[fx].dropna().diff().eq(0).rolling(20).sum().ge(20).any():
+            errors.append(f"Frozen series: {fx}")
+    if "accounting_regime" in frame:
+        if frame.accounting_regime.eq("unknown").any():
+            review.append("Unconfirmed reporting basis")
+        for code in ["T01","T07"]:
+            method = frame[code+"_quarter_method"]
+            if (method.eq("ytd_difference") & frame.accounting_regime.ne("nominal")).any():
+                errors.append(f"Unadjusted {code} difference")
+            count = frame.qa_flags.str.contains("quarter_review_"+code,na=False).sum()
+            if count:
+                review.append(f"{code}: {count} unresolved quarter checks")
     summary_path = quality_dir / "summary.json"
     if summary_path.exists():
         summary = json.loads(summary_path.read_text())
+        if summary.get("missing_reports"):
+            review.append(f"{len(summary['missing_reports'])} requested company periods missing")
         if not summary.get("fully_point_in_time_verified"):
             review.append("Historical macro vintages/release timestamps are not fully verified")
         if summary.get("flagged_reports"):
@@ -137,8 +198,10 @@ def audit(data_dir=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, help="Directory containing the canonical CSV and quality/ bundle")
+    parser.add_argument("--csv-name",default=CSV_NAME)
+    parser.add_argument("--matrix",type=Path)
     args = parser.parse_args()
-    result = audit(args.data_dir)
+    result = audit(args.data_dir,args.csv_name,args.matrix)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if result["exit_code"] == 2:
         print("URETIM KONTROLLERI GECTI; KAYNAK/ZAMAN INCELEMESI GEREKIYOR. Bu, egitime hazir onayi degildir.")
